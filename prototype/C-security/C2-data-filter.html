@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C2 데이터 필터링 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space"><span>🏢</span> Acme Corp</div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>윤보안</span>
+      <div class="topnav-avatar">윤</div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🤖</span> Assets</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔑</span> Keys</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📈</span> Usage</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Settings</div>
+      <a class="sidebar-item active" href="#"><span class="sidebar-item-icon">🔒</span> Security</a>
+      <a class="sidebar-sub-item sidebar-item active" href="#">🛡️ 데이터 필터링</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>C. 보안과 거버넌스</span>
+      <span class="breadcrumb-sep"></span>
+      <span>C2 데이터 필터링</span>
+    </div>
+
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">C2</span>
+      </div>
+      <h1>데이터 필터링</h1>
+      <p>"AI에게 보내는 코드에 DB 비밀번호, 개인정보가 포함될 수 있어요. 자동으로 걸러줘야 합니다."</p>
+    </div>
+
+    <!-- 필터링 요약 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">오늘 필터링</div>
+        <div class="text-2xl font-bold text-blue-600">47건</div>
+        <div class="text-xs text-gray-400 mt-1">요청 1,230건 중</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">마스킹된 PII</div>
+        <div class="text-2xl font-bold text-amber-600">23건</div>
+        <div class="text-xs text-gray-400 mt-1">이메일 12, 전화번호 8, 주민번호 3</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">차단된 시크릿</div>
+        <div class="text-2xl font-bold text-red-500">24건</div>
+        <div class="text-xs text-gray-400 mt-1">API키 15, DB패스워드 6, 토큰 3</div>
+      </div>
+    </div>
+
+    <!-- 필터 설정 토글 -->
+    <div class="card mb-6">
+      <div class="card-title">필터링 규칙</div>
+      <div class="space-y-3 mt-4">
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span>📧</span>
+            <div>
+              <div class="font-medium text-sm">이메일 주소 마스킹</div>
+              <div class="text-xs text-gray-500">user@example.com → u***@***.com</div>
+            </div>
+          </div>
+          <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+            <div class="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span>📱</span>
+            <div>
+              <div class="font-medium text-sm">전화번호 마스킹</div>
+              <div class="text-xs text-gray-500">010-1234-5678 → 010-****-****</div>
+            </div>
+          </div>
+          <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+            <div class="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span>🔑</span>
+            <div>
+              <div class="font-medium text-sm">API 키 / 시크릿 차단</div>
+              <div class="text-xs text-gray-500">sk-xxx, AKIA, ghp_ 패턴 감지 시 전송 차단</div>
+            </div>
+          </div>
+          <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+            <div class="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span>🆔</span>
+            <div>
+              <div class="font-medium text-sm">주민등록번호 차단</div>
+              <div class="text-xs text-gray-500">XXXXXX-XXXXXXX 패턴 감지 시 전송 차단</div>
+            </div>
+          </div>
+          <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+            <div class="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg bg-gray-50">
+          <div class="flex items-center gap-3">
+            <span>📄</span>
+            <div>
+              <div class="font-medium text-sm text-gray-500">커스텀 정규식 규칙</div>
+              <div class="text-xs text-gray-400">조직 내부 패턴에 맞는 필터 추가</div>
+            </div>
+          </div>
+          <div class="w-12 h-6 bg-gray-300 rounded-full relative cursor-pointer">
+            <div class="w-5 h-5 bg-white rounded-full absolute left-0.5 top-0.5 shadow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 마스킹 샘플 -->
+    <div class="card mb-6">
+      <div class="card-title">요청/응답 마스킹 예시</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <div>
+          <div class="text-xs text-red-500 font-medium mb-2">원본 (개발자가 보낸 것)</div>
+          <div class="bg-gray-900 text-gray-300 rounded-lg p-3 font-mono text-xs">
+            <div>const dbConfig = {</div>
+            <div>  host: "db.acme.internal",</div>
+            <div>  password: "<span class="text-red-400">Sup3rS3cret!@#</span>",</div>
+            <div>  user: "<span class="text-red-400">admin_park</span>"</div>
+            <div>};</div>
+            <div class="mt-2">// 고객 정보</div>
+            <div>const email = "<span class="text-red-400">kim@acme.co.kr</span>";</div>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs text-green-500 font-medium mb-2">필터 후 (AI에게 전달된 것)</div>
+          <div class="bg-gray-900 text-gray-300 rounded-lg p-3 font-mono text-xs">
+            <div>const dbConfig = {</div>
+            <div>  host: "db.acme.internal",</div>
+            <div>  password: "<span class="text-green-400">[REDACTED]</span>",</div>
+            <div>  user: "<span class="text-green-400">[REDACTED]</span>"</div>
+            <div>};</div>
+            <div class="mt-2">// 고객 정보</div>
+            <div>const email = "<span class="text-green-400">k***@***.co.kr</span>";</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 필터 로그 -->
+    <div class="card">
+      <div class="flex items-center justify-between mb-4">
+        <div class="card-title mb-0">필터링 로그</div>
+        <button class="text-sm text-blue-600 hover:underline">전체 보기</button>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>시간</th>
+            <th>사용자</th>
+            <th>유형</th>
+            <th>감지 내용</th>
+            <th>조치</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-sm text-gray-500">14:32</td>
+            <td class="text-sm">김시니어</td>
+            <td><span class="badge badge-danger">시크릿</span></td>
+            <td class="text-sm">AWS 키 (AKIA…)</td>
+            <td><span class="text-red-500 text-sm font-medium">차단</span></td>
+          </tr>
+          <tr>
+            <td class="text-sm text-gray-500">14:28</td>
+            <td class="text-sm">김주니어</td>
+            <td><span class="badge badge-warning">PII</span></td>
+            <td class="text-sm">이메일 주소 2건</td>
+            <td><span class="text-amber-500 text-sm font-medium">마스킹</span></td>
+          </tr>
+          <tr>
+            <td class="text-sm text-gray-500">14:15</td>
+            <td class="text-sm">이풀스택</td>
+            <td><span class="badge badge-danger">시크릿</span></td>
+            <td class="text-sm">DB 패스워드</td>
+            <td><span class="text-red-500 text-sm font-medium">차단</span></td>
+          </tr>
+          <tr>
+            <td class="text-sm text-gray-500">13:55</td>
+            <td class="text-sm">정데이터</td>
+            <td><span class="badge badge-warning">PII</span></td>
+            <td class="text-sm">전화번호 1건</td>
+            <td><span class="text-amber-500 text-sm font-medium">마스킹</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-nav">
+      <a href="C1-org-path.html">← C1 조직 경로</a>
+      <a href="C3-staged-governance.html">C3 단계적 거버넌스 →</a>
+    </div>
+  </main>
+
+</body>
+</html>

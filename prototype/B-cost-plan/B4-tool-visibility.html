@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B4 도구 가시성 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 탑 네비게이션 -->
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space">
+      <span>🏢</span> Acme Corp
+    </div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>박매니저</span>
+      <div class="topnav-avatar">박</div>
+    </div>
+  </nav>
+
+  <!-- 사이드바 -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">📊</span> Dashboard
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🤖</span> Assets
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🔑</span> Keys
+      </a>
+      <a class="sidebar-item active" href="#">
+        <span class="sidebar-item-icon">📈</span> Usage
+      </a>
+      <a class="sidebar-sub-item sidebar-item active" href="#">
+        🔧 도구별 현황
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Settings</div>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🔒</span> Security
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">⚙️</span> Settings
+      </a>
+    </div>
+  </aside>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="main-content">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>B. 비용과 플랜</span>
+      <span class="breadcrumb-sep"></span>
+      <span>B4 도구 가시성</span>
+    </div>
+
+    <!-- 헤더 -->
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">B4</span>
+        <span class="badge badge-info">Fragment 076</span>
+      </div>
+      <h1>도구별 AI 사용 현황</h1>
+      <p>"Claude Code, Cursor, API 직접 호출… 어떤 도구가 얼마나 쓰이고 있는지 통합해서 보고 싶어요."</p>
+    </div>
+
+    <!-- 도구 요약 카드 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <!-- Claude Code -->
+      <div class="card border-l-4 border-l-blue-500">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-lg">⌨️</span>
+          <span class="font-medium text-sm">Claude Code</span>
+        </div>
+        <div class="text-2xl font-bold text-gray-900">$982</div>
+        <div class="text-xs text-gray-400 mt-1">전체의 53% · 사용자 6명</div>
+        <div class="flex items-center gap-1 mt-2 text-xs text-green-600">
+          <span>↑ 24%</span> vs 지난달
+        </div>
+      </div>
+      <!-- Cursor -->
+      <div class="card border-l-4 border-l-purple-500">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-lg">🖱️</span>
+          <span class="font-medium text-sm">Cursor</span>
+        </div>
+        <div class="text-2xl font-bold text-gray-900">$438</div>
+        <div class="text-xs text-gray-400 mt-1">전체의 24% · 사용자 4명</div>
+        <div class="flex items-center gap-1 mt-2 text-xs text-green-600">
+          <span>↑ 12%</span> vs 지난달
+        </div>
+      </div>
+      <!-- API 직접 -->
+      <div class="card border-l-4 border-l-green-500">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-lg">🔗</span>
+          <span class="font-medium text-sm">API 직접 호출</span>
+        </div>
+        <div class="text-2xl font-bold text-gray-900">$327</div>
+        <div class="text-xs text-gray-400 mt-1">전체의 18% · 사용자 3명</div>
+        <div class="flex items-center gap-1 mt-2 text-xs text-red-500">
+          <span>↓ 5%</span> vs 지난달
+        </div>
+      </div>
+      <!-- 기타 -->
+      <div class="card border-l-4 border-l-gray-400">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-lg">📦</span>
+          <span class="font-medium text-sm">기타 / 미분류</span>
+        </div>
+        <div class="text-2xl font-bold text-gray-900">$100</div>
+        <div class="text-xs text-gray-400 mt-1">전체의 5% · 사용자 2명</div>
+        <div class="flex items-center gap-1 mt-2 text-xs text-gray-400">
+          <span>—</span> 변동 없음
+        </div>
+      </div>
+    </div>
+
+    <!-- 도구별 사용 분할 차트 -->
+    <div class="card mb-6">
+      <div class="card-title">도구별 사용 분할</div>
+      <!-- 수평 스택 바 -->
+      <div class="mt-4">
+        <div class="flex rounded-lg overflow-hidden h-10">
+          <div class="bg-blue-500 flex items-center justify-center text-white text-xs font-medium" style="width: 53%">
+            Claude Code 53%
+          </div>
+          <div class="bg-purple-500 flex items-center justify-center text-white text-xs font-medium" style="width: 24%">
+            Cursor 24%
+          </div>
+          <div class="bg-green-500 flex items-center justify-center text-white text-xs font-medium" style="width: 18%">
+            API 18%
+          </div>
+          <div class="bg-gray-400 flex items-center justify-center text-white text-xs font-medium" style="width: 5%">
+          </div>
+        </div>
+        <div class="flex mt-2 gap-4">
+          <div class="flex items-center gap-1.5 text-xs text-gray-500">
+            <span class="w-3 h-3 rounded bg-blue-500"></span> Claude Code
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-gray-500">
+            <span class="w-3 h-3 rounded bg-purple-500"></span> Cursor
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-gray-500">
+            <span class="w-3 h-3 rounded bg-green-500"></span> API 직접
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-gray-500">
+            <span class="w-3 h-3 rounded bg-gray-400"></span> 기타
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Claude Code 상세 -->
+    <div class="card mb-6">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-lg">⌨️</span>
+        <div class="card-title mb-0">Claude Code 상세</div>
+        <span class="badge badge-info">가장 많이 사용</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div class="bg-gray-50 rounded-lg p-3">
+          <div class="text-xs text-gray-500 mb-1">이번 달 세션</div>
+          <div class="text-xl font-bold">342회</div>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <div class="text-xs text-gray-500 mb-1">평균 세션 비용</div>
+          <div class="text-xl font-bold">$2.87</div>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <div class="text-xs text-gray-500 mb-1">평균 세션 길이</div>
+          <div class="text-xl font-bold">18분</div>
+        </div>
+      </div>
+
+      <!-- 사용자별 Claude Code 사용 -->
+      <div class="text-sm font-medium text-gray-700 mb-2">사용자별 Claude Code 사용량</div>
+      <div class="space-y-2">
+        <div class="bar-chart-row">
+          <span class="bar-label">김시니어</span>
+          <div class="bar-track">
+            <div class="bar-fill bg-blue-500" style="width: 85%"></div>
+          </div>
+          <span class="bar-value text-blue-600">$285</span>
+        </div>
+        <div class="bar-chart-row">
+          <span class="bar-label">김주니어</span>
+          <div class="bar-track">
+            <div class="bar-fill bg-blue-500" style="width: 78%"></div>
+          </div>
+          <span class="bar-value text-blue-600">$262</span>
+        </div>
+        <div class="bar-chart-row">
+          <span class="bar-label">이풀스택</span>
+          <div class="bar-track">
+            <div class="bar-fill bg-blue-500" style="width: 60%"></div>
+          </div>
+          <span class="bar-value text-blue-600">$201</span>
+        </div>
+        <div class="bar-chart-row">
+          <span class="bar-label">정데이터</span>
+          <div class="bar-track">
+            <div class="bar-fill bg-blue-500" style="width: 42%"></div>
+          </div>
+          <span class="bar-value text-blue-600">$142</span>
+        </div>
+        <div class="bar-chart-row">
+          <span class="bar-label">한인프라</span>
+          <div class="bar-track">
+            <div class="bar-fill bg-blue-500" style="width: 20%"></div>
+          </div>
+          <span class="bar-value text-blue-600">$68</span>
+        </div>
+        <div class="bar-chart-row">
+          <span class="bar-label">박기획</span>
+          <div class="bar-track">
+            <div class="bar-fill bg-blue-500" style="width: 7%"></div>
+          </div>
+          <span class="bar-value text-blue-600">$24</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 연결된 도구 목록 -->
+    <div class="card">
+      <div class="flex items-center justify-between mb-4">
+        <div class="card-title mb-0">연결된 도구</div>
+        <button class="text-sm bg-blue-600 text-white px-4 py-1.5 rounded-lg hover:bg-blue-700 transition">
+          + Connect Tool
+        </button>
+      </div>
+      <div class="space-y-3">
+        <!-- Claude Code -->
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-lg">⌨️</span>
+            <div>
+              <div class="font-medium text-sm">Claude Code</div>
+              <div class="text-xs text-gray-400">Anthropic · CLI Agent</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="badge badge-success">연결됨</span>
+            <span class="text-sm text-gray-500">사용자 6명</span>
+          </div>
+        </div>
+        <!-- Cursor -->
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-lg">🖱️</span>
+            <div>
+              <div class="font-medium text-sm">Cursor</div>
+              <div class="text-xs text-gray-400">Anysphere · IDE Agent</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="badge badge-success">연결됨</span>
+            <span class="text-sm text-gray-500">사용자 4명</span>
+          </div>
+        </div>
+        <!-- Windsurf -->
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg bg-gray-50">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-lg">🏄</span>
+            <div>
+              <div class="font-medium text-sm text-gray-500">Windsurf</div>
+              <div class="text-xs text-gray-400">Codeium · IDE Agent</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="badge badge-neutral">미연결</span>
+            <button class="text-sm text-blue-600 hover:underline">연결하기</button>
+          </div>
+        </div>
+        <!-- Copilot -->
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg bg-gray-50">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-lg">🤖</span>
+            <div>
+              <div class="font-medium text-sm text-gray-500">GitHub Copilot</div>
+              <div class="text-xs text-gray-400">GitHub · IDE Agent</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="badge badge-neutral">미연결</span>
+            <button class="text-sm text-blue-600 hover:underline">연결하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 네비 -->
+    <div class="page-nav">
+      <a href="B3-team-budget.html">← B3 팀 예산</a>
+      <a href="../C-security/C1-org-path.html">C1 조직 경로 →</a>
+    </div>
+
+  </main>
+
+</body>
+</html>

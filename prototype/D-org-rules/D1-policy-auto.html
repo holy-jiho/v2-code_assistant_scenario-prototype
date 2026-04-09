@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D1 정책 자동 적용 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space"><span>🏢</span> Acme Corp</div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>한인프라</span>
+      <div class="topnav-avatar">한</div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🤖</span> Assets</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔑</span> Keys</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📈</span> Usage</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Governance</div>
+      <a class="sidebar-item active" href="#"><span class="sidebar-item-icon">📜</span> Policies</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔒</span> Security</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>D. 조직 규칙과 도구</span>
+      <span class="breadcrumb-sep"></span>
+      <span>D1 정책 자동 적용</span>
+    </div>
+
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">D1</span>
+        <span class="badge badge-info">Fragment 083</span>
+      </div>
+      <h1>정책 자동 적용</h1>
+      <p>"보안 규정을 개발자 코드에 일일이 적용할 수 없어요. Gateway 레벨에서 자동으로 걸렸으면 좋겠어요."</p>
+    </div>
+
+    <!-- 정책 요약 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">활성 정책</div>
+        <div class="text-2xl font-bold text-green-600">7개</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">오늘 적용</div>
+        <div class="text-2xl font-bold text-blue-600">342건</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">차단</div>
+        <div class="text-2xl font-bold text-red-500">18건</div>
+      </div>
+    </div>
+
+    <!-- 정책 카드 목록 -->
+    <div class="space-y-3 mb-6">
+
+      <!-- 인젝션 방어 -->
+      <div class="card">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center text-lg">🛡️</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-medium">프롬프트 인젝션 방어</span>
+                <span class="badge badge-success">활성</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-1">입력에서 인젝션 패턴 감지 시 차단 · 오늘 3건 차단</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-gray-400">모든 도구 적용</span>
+            <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+              <div class="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rate Limit -->
+      <div class="card">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center text-lg">⏱️</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-medium">Rate Limit</span>
+                <span class="badge badge-success">활성</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-1">인당 60 req/min · 오늘 12건 제한 적용</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-gray-400">모든 도구 적용</span>
+            <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+              <div class="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 모델 제한 -->
+      <div class="card">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-lg">🤖</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-medium">허용 모델 제한</span>
+                <span class="badge badge-success">활성</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-1">Claude (Sonnet, Opus, Haiku) + GPT-4o만 허용 · 기타 모델 차단</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-gray-400">모든 도구 적용</span>
+            <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+              <div class="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 데이터 필터링 -->
+      <div class="card">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-lg">🔒</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-medium">데이터 필터링 (PII + 시크릿)</span>
+                <span class="badge badge-success">활성</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-1">민감 정보 자동 마스킹/차단 · 오늘 47건 필터링</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-gray-400">모든 도구 적용</span>
+            <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+              <div class="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 비용 한도 -->
+      <div class="card">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-lg">💰</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-medium">비용 한도 강제</span>
+                <span class="badge badge-success">활성</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-1">개인/팀 한도 초과 시 자동 차단 · 오늘 1건 차단</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-gray-400">모든 도구 적용</span>
+            <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+              <div class="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 로깅 -->
+      <div class="card">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-lg">📋</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-medium">전체 요청/응답 로깅</span>
+                <span class="badge badge-success">활성</span>
+              </div>
+              <div class="text-xs text-gray-500 mt-1">감사용 로그 자동 저장 (90일 보관)</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-gray-400">모든 도구 적용</span>
+            <div class="w-12 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+              <div class="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 비활성 정책 -->
+      <div class="card bg-gray-50 opacity-60">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 bg-gray-200 rounded-lg flex items-center justify-center text-lg">🌐</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-medium text-gray-500">IP 화이트리스트</span>
+                <span class="badge badge-neutral">비활성</span>
+              </div>
+              <div class="text-xs text-gray-400 mt-1">특정 IP에서만 API 접근 허용</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-6 bg-gray-300 rounded-full relative cursor-pointer">
+              <div class="w-5 h-5 bg-white rounded-full absolute left-0.5 top-0.5 shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apply to all tools 토글 -->
+    <div class="card bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+      <div class="flex items-center gap-4">
+        <span class="text-3xl">🔧</span>
+        <div class="flex-1">
+          <div class="font-bold text-gray-900 mb-1">모든 도구에 자동 적용</div>
+          <p class="text-sm text-gray-600">새로운 도구(Claude Code, Cursor 등)가 연결되면 활성 정책이 자동으로 적용됩니다. 코드 변경 없이 Gateway에서 일괄 적용.</p>
+        </div>
+        <div class="w-14 h-7 bg-blue-500 rounded-full relative cursor-pointer">
+          <div class="w-6 h-6 bg-white rounded-full absolute right-0.5 top-0.5 shadow"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <a href="../C-security/C5-audit-compliance.html">← C5 감사/컴플라이언스</a>
+      <a href="D2-prompt-registry.html">D2 프롬프트 Registry →</a>
+    </div>
+  </main>
+
+</body>
+</html>

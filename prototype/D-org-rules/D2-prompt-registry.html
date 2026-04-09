@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D2 프롬프트 Registry — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space"><span>🏢</span> Acme Corp</div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>김시니어</span>
+      <div class="topnav-avatar">김</div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🤖</span> Assets</a>
+      <a class="sidebar-item active" href="#"><span class="sidebar-item-icon">📝</span> Prompts</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔑</span> Keys</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📈</span> Usage</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Settings</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔒</span> Security</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>D. 조직 규칙과 도구</span>
+      <span class="breadcrumb-sep"></span>
+      <span>D2 프롬프트 Registry</span>
+    </div>
+
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">D2</span>
+        <span class="badge badge-info">Fragment 082</span>
+      </div>
+      <h1>프롬프트 Registry</h1>
+      <p>"도메인 지식이 개인 코드에 하드코딩되어 있어요. 퇴사하면 사라질 자산입니다."</p>
+    </div>
+
+    <!-- 검색 + 필터 -->
+    <div class="flex items-center gap-3 mb-6">
+      <div class="flex-1 flex items-center border border-gray-300 rounded-lg px-3 py-2">
+        <span class="text-gray-400 mr-2">🔍</span>
+        <input type="text" placeholder="프롬프트 검색..." class="w-full text-sm outline-none" value="코드리뷰">
+      </div>
+      <select class="text-sm border border-gray-300 rounded-lg px-3 py-2">
+        <option>모든 도메인</option>
+        <option>코드 품질</option>
+        <option>데이터 분석</option>
+        <option>문서 작성</option>
+      </select>
+      <button class="bg-blue-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-blue-700">+ 새 프롬프트</button>
+    </div>
+
+    <!-- 프롬프트 카드 목록 -->
+    <div class="space-y-4 mb-6">
+
+      <!-- 프롬프트 1 -->
+      <div class="card hover:border-blue-300 transition-all">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-lg">📋</span>
+              <span class="font-bold text-gray-900">Acme 코드리뷰 가이드</span>
+              <span class="badge badge-info">v3.2</span>
+              <span class="badge badge-success">공식</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-3">Acme의 코딩 컨벤션, 보안 체크리스트, 성능 기준을 적용한 코드리뷰 시스템 프롬프트</p>
+            <div class="flex items-center gap-4 text-xs text-gray-400">
+              <span>👤 김시니어 (작성자)</span>
+              <span>·</span>
+              <span>🏷 코드 품질</span>
+              <span>·</span>
+              <span>👥 사용자 6명</span>
+              <span>·</span>
+              <span>수정: 3일 전</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="text-sm border border-gray-300 px-3 py-1 rounded hover:bg-gray-50">Fork</button>
+            <button class="text-sm text-blue-600 border border-blue-300 px-3 py-1 rounded hover:bg-blue-50">사용하기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 프롬프트 2 -->
+      <div class="card hover:border-blue-300 transition-all">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-lg">🧪</span>
+              <span class="font-bold text-gray-900">테스트 생성기</span>
+              <span class="badge badge-info">v2.1</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-3">기존 함수에 대한 단위/통합 테스트를 Acme 테스트 컨벤션에 맞게 생성</p>
+            <div class="flex items-center gap-4 text-xs text-gray-400">
+              <span>👤 이풀스택</span>
+              <span>·</span>
+              <span>🏷 코드 품질</span>
+              <span>·</span>
+              <span>👥 사용자 4명</span>
+              <span>·</span>
+              <span>수정: 1주 전</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="text-sm border border-gray-300 px-3 py-1 rounded hover:bg-gray-50">Fork</button>
+            <button class="text-sm text-blue-600 border border-blue-300 px-3 py-1 rounded hover:bg-blue-50">사용하기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 프롬프트 3 -->
+      <div class="card hover:border-blue-300 transition-all">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-lg">📊</span>
+              <span class="font-bold text-gray-900">매출 데이터 분석</span>
+              <span class="badge badge-info">v1.4</span>
+              <span class="badge badge-success">공식</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-3">Acme 매출 DB 스키마를 이해하고 자연어 질의를 SQL로 변환. 보안 필터 내장.</p>
+            <div class="flex items-center gap-4 text-xs text-gray-400">
+              <span>👤 정데이터</span>
+              <span>·</span>
+              <span>🏷 데이터 분석</span>
+              <span>·</span>
+              <span>👥 사용자 3명</span>
+              <span>·</span>
+              <span>수정: 2주 전</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="text-sm border border-gray-300 px-3 py-1 rounded hover:bg-gray-50">Fork</button>
+            <button class="text-sm text-blue-600 border border-blue-300 px-3 py-1 rounded hover:bg-blue-50">사용하기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 프롬프트 4 -->
+      <div class="card hover:border-blue-300 transition-all">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-lg">📝</span>
+              <span class="font-bold text-gray-900">API 문서 생성기</span>
+              <span class="badge badge-neutral">v1.0</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-3">OpenAPI spec에서 한국어 API 문서를 Acme 기술문서 양식으로 자동 생성</p>
+            <div class="flex items-center gap-4 text-xs text-gray-400">
+              <span>👤 박기획</span>
+              <span>·</span>
+              <span>🏷 문서 작성</span>
+              <span>·</span>
+              <span>👥 사용자 2명</span>
+              <span>·</span>
+              <span>수정: 1개월 전</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="text-sm border border-gray-300 px-3 py-1 rounded hover:bg-gray-50">Fork</button>
+            <button class="text-sm text-blue-600 border border-blue-300 px-3 py-1 rounded hover:bg-blue-50">사용하기</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 버전 히스토리 미리보기 -->
+    <div class="card">
+      <div class="card-title">버전 히스토리 — Acme 코드리뷰 가이드</div>
+      <div class="space-y-2 mt-3">
+        <div class="flex items-center gap-3 p-2 bg-blue-50 rounded">
+          <span class="text-xs font-mono text-blue-600 font-bold">v3.2</span>
+          <span class="text-sm flex-1">보안 체크리스트에 SQL 인젝션 항목 추가</span>
+          <span class="text-xs text-gray-400">김시니어 · 3일 전</span>
+          <span class="badge badge-info text-xs">현재</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 rounded">
+          <span class="text-xs font-mono text-gray-500">v3.1</span>
+          <span class="text-sm flex-1 text-gray-600">TypeScript strict mode 가이드라인 추가</span>
+          <span class="text-xs text-gray-400">김시니어 · 2주 전</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 rounded">
+          <span class="text-xs font-mono text-gray-500">v3.0</span>
+          <span class="text-sm flex-1 text-gray-600">React 19 마이그레이션 컨벤션 반영</span>
+          <span class="text-xs text-gray-400">이풀스택 · 1개월 전</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 rounded">
+          <span class="text-xs font-mono text-gray-500">v2.0</span>
+          <span class="text-sm flex-1 text-gray-600">성능 기준 섹션 신규 추가</span>
+          <span class="text-xs text-gray-400">김시니어 · 3개월 전</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <a href="D1-policy-auto.html">← D1 정책 자동 적용</a>
+      <a href="D3-tool-policy.html">D3 도구 정책 →</a>
+    </div>
+  </main>
+
+</body>
+</html>

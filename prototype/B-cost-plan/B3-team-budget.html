@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B3 팀 예산 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 탑 네비게이션 -->
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space">
+      <span>🏢</span> Acme Corp
+    </div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>박매니저</span>
+      <div class="topnav-avatar">박</div>
+    </div>
+  </nav>
+
+  <!-- 사이드바 -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">📊</span> Dashboard
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🤖</span> Assets
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🔑</span> Keys
+      </a>
+      <a class="sidebar-item active" href="#">
+        <span class="sidebar-item-icon">📈</span> Usage
+      </a>
+      <a class="sidebar-sub-item sidebar-item active" href="#">
+        💰 팀 예산
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Settings</div>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🔒</span> Security
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">⚙️</span> Settings
+      </a>
+    </div>
+  </aside>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="main-content">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>B. 비용과 플랜</span>
+      <span class="breadcrumb-sep"></span>
+      <span>B3 팀 예산</span>
+    </div>
+
+    <!-- 헤더 -->
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">B3</span>
+        <span class="badge badge-info">Fragment 021, 046</span>
+      </div>
+      <h1>팀 AI 예산 관리</h1>
+      <p>"우리 팀이 AI에 얼마를 쓰고 있는지, 누가 많이 쓰고 있는지 한 눈에 파악하고 싶어요."</p>
+    </div>
+
+    <!-- 이상 사용 알림 -->
+    <div class="alert alert-danger">
+      <span>🚨</span>
+      <span><strong>이상 사용 감지:</strong> 김주니어님의 오늘 사용량 ($28.40)이 일일 평균($8.50)의 3.3배입니다.</span>
+      <span class="ml-auto text-sm underline cursor-pointer">자세히 보기</span>
+    </div>
+
+    <!-- Space 총 사용 요약 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <div class="card">
+        <div class="text-sm text-gray-500 mb-1">이번 달 총 사용</div>
+        <div class="text-2xl font-bold text-gray-900">$1,847</div>
+        <div class="flex items-center gap-2 mt-2">
+          <div class="progress-bar flex-1">
+            <div class="progress-fill bg-blue-500" style="width: 62%"></div>
+          </div>
+          <span class="text-xs font-medium text-gray-500">$3,000</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="text-sm text-gray-500 mb-1">활성 사용자</div>
+        <div class="text-2xl font-bold text-gray-900">8명</div>
+        <div class="text-xs text-gray-400 mt-1">전체 12명 중</div>
+      </div>
+      <div class="card">
+        <div class="text-sm text-gray-500 mb-1">인당 평균</div>
+        <div class="text-2xl font-bold text-gray-900">$231</div>
+        <div class="text-xs text-gray-400 mt-1">지난달: $198 (+17%)</div>
+      </div>
+      <div class="card">
+        <div class="text-sm text-gray-500 mb-1">예산 소진 예측</div>
+        <div class="text-2xl font-bold text-amber-600">4/22</div>
+        <div class="text-xs text-amber-500 mt-1">현 속도로 8일 전 소진</div>
+      </div>
+    </div>
+
+    <!-- 팀원별 사용량 테이블 -->
+    <div class="card mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="card-title mb-0">팀원별 사용량</div>
+        <div class="flex items-center gap-2">
+          <select class="text-sm border border-gray-300 rounded px-2 py-1">
+            <option>이번 달</option>
+            <option>지난 달</option>
+            <option>최근 7일</option>
+          </select>
+          <button class="text-sm text-blue-600 hover:underline">CSV 내보내기</button>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>이름</th>
+            <th>역할</th>
+            <th>사용량</th>
+            <th>한도</th>
+            <th>소진율</th>
+            <th>상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-medium">김시니어</td>
+            <td class="text-sm text-gray-500">Senior Dev</td>
+            <td class="font-medium">$342.50</td>
+            <td class="text-sm text-gray-500">$500</td>
+            <td>
+              <div class="flex items-center gap-2">
+                <div class="progress-bar w-24">
+                  <div class="progress-fill bg-blue-500" style="width: 69%"></div>
+                </div>
+                <span class="text-xs text-gray-500">69%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-success">정상</span></td>
+          </tr>
+          <tr>
+            <td class="font-medium">이풀스택</td>
+            <td class="text-sm text-gray-500">Full-stack Dev</td>
+            <td class="font-medium">$298.00</td>
+            <td class="text-sm text-gray-500">$400</td>
+            <td>
+              <div class="flex items-center gap-2">
+                <div class="progress-bar w-24">
+                  <div class="progress-fill bg-amber-500" style="width: 75%"></div>
+                </div>
+                <span class="text-xs text-gray-500">75%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-warning">주의</span></td>
+          </tr>
+          <tr class="bg-red-50">
+            <td class="font-medium">김주니어</td>
+            <td class="text-sm text-gray-500">Junior Dev</td>
+            <td class="font-medium text-red-600">$385.20</td>
+            <td class="text-sm text-gray-500">$200</td>
+            <td>
+              <div class="flex items-center gap-2">
+                <div class="progress-bar w-24">
+                  <div class="progress-fill bg-red-500" style="width: 100%"></div>
+                </div>
+                <span class="text-xs text-red-500 font-medium">193%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-danger">초과</span></td>
+          </tr>
+          <tr>
+            <td class="font-medium">박기획</td>
+            <td class="text-sm text-gray-500">PM</td>
+            <td class="font-medium">$156.80</td>
+            <td class="text-sm text-gray-500">$200</td>
+            <td>
+              <div class="flex items-center gap-2">
+                <div class="progress-bar w-24">
+                  <div class="progress-fill bg-blue-500" style="width: 78%"></div>
+                </div>
+                <span class="text-xs text-gray-500">78%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-success">정상</span></td>
+          </tr>
+          <tr>
+            <td class="font-medium">최디자인</td>
+            <td class="text-sm text-gray-500">Designer</td>
+            <td class="font-medium">$89.50</td>
+            <td class="text-sm text-gray-500">$150</td>
+            <td>
+              <div class="flex items-center gap-2">
+                <div class="progress-bar w-24">
+                  <div class="progress-fill bg-blue-500" style="width: 60%"></div>
+                </div>
+                <span class="text-xs text-gray-500">60%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-success">정상</span></td>
+          </tr>
+          <tr>
+            <td class="font-medium">정데이터</td>
+            <td class="text-sm text-gray-500">Data Engineer</td>
+            <td class="font-medium">$275.00</td>
+            <td class="text-sm text-gray-500">$400</td>
+            <td>
+              <div class="flex items-center gap-2">
+                <div class="progress-bar w-24">
+                  <div class="progress-fill bg-blue-500" style="width: 69%"></div>
+                </div>
+                <span class="text-xs text-gray-500">69%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-success">정상</span></td>
+          </tr>
+          <tr>
+            <td class="font-medium">한인프라</td>
+            <td class="text-sm text-gray-500">DevOps</td>
+            <td class="font-medium">$198.00</td>
+            <td class="text-sm text-gray-500">$300</td>
+            <td>
+              <div class="flex items-center gap-2">
+                <div class="progress-bar w-24">
+                  <div class="progress-fill bg-blue-500" style="width: 66%"></div>
+                </div>
+                <span class="text-xs text-gray-500">66%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-success">정상</span></td>
+          </tr>
+          <tr>
+            <td class="font-medium">윤보안</td>
+            <td class="text-sm text-gray-500">Security</td>
+            <td class="font-medium">$102.00</td>
+            <td class="text-sm text-gray-500">$200</td>
+            <td>
+              <div class="flex items-center gap-2">
+                <div class="progress-bar w-24">
+                  <div class="progress-fill bg-green-500" style="width: 51%"></div>
+                </div>
+                <span class="text-xs text-gray-500">51%</span>
+              </div>
+            </td>
+            <td><span class="badge badge-success">정상</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 한도 설정 패널 -->
+    <div class="card mb-6">
+      <div class="card-title">한도 설정</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+        <!-- Space 전체 한도 -->
+        <div class="border border-gray-200 rounded-lg p-4">
+          <div class="text-sm font-medium text-gray-700 mb-3">Space 전체 한도</div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-sm text-gray-500">월 예산</span>
+            <div class="flex items-center border border-gray-300 rounded px-3 py-1.5">
+              <span class="text-gray-400 text-sm mr-1">$</span>
+              <span class="font-medium">3,000</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-sm text-gray-500">경고 임계값</span>
+            <div class="flex items-center border border-gray-300 rounded px-3 py-1.5">
+              <span class="font-medium">80</span>
+              <span class="text-gray-400 text-sm ml-1">%</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-sm text-gray-600">
+            <input type="checkbox" checked class="rounded"> 한도 도달 시 요청 차단
+          </label>
+        </div>
+        <!-- 개인 기본 한도 -->
+        <div class="border border-gray-200 rounded-lg p-4">
+          <div class="text-sm font-medium text-gray-700 mb-3">개인 기본 한도</div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-500">Developer (기본)</span>
+              <div class="flex items-center border border-gray-300 rounded px-2 py-1">
+                <span class="text-gray-400 text-xs mr-1">$</span>
+                <span class="font-medium text-sm">400</span>
+                <span class="text-gray-400 text-xs ml-1">/월</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-500">PM / Designer</span>
+              <div class="flex items-center border border-gray-300 rounded px-2 py-1">
+                <span class="text-gray-400 text-xs mr-1">$</span>
+                <span class="font-medium text-sm">200</span>
+                <span class="text-gray-400 text-xs ml-1">/월</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-gray-500">Senior / Lead</span>
+              <div class="flex items-center border border-gray-300 rounded px-2 py-1">
+                <span class="text-gray-400 text-xs mr-1">$</span>
+                <span class="font-medium text-sm">500</span>
+                <span class="text-gray-400 text-xs ml-1">/월</span>
+              </div>
+            </div>
+          </div>
+          <button class="mt-3 text-sm text-blue-600 hover:underline">+ 역할 추가</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 팀 사용 추이 차트 -->
+    <div class="card">
+      <div class="card-title">팀 사용 추이 (최근 4주)</div>
+      <div class="flex items-end gap-2 h-32 px-4 pb-2 mt-4">
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full rounded-t" style="height: 55%; background: linear-gradient(to top, #3B82F6, #93C5FD)"></div>
+          <span class="text-xs text-gray-400">W1</span>
+          <span class="text-xs font-medium">$410</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full rounded-t" style="height: 68%; background: linear-gradient(to top, #3B82F6, #93C5FD)"></div>
+          <span class="text-xs text-gray-400">W2</span>
+          <span class="text-xs font-medium">$512</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full rounded-t" style="height: 80%; background: linear-gradient(to top, #3B82F6, #93C5FD)"></div>
+          <span class="text-xs text-gray-400">W3</span>
+          <span class="text-xs font-medium">$602</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full rounded-t border-2 border-blue-700" style="height: 44%; background: linear-gradient(to top, #2563EB, #60A5FA)"></div>
+          <span class="text-xs text-blue-600 font-medium">W4</span>
+          <span class="text-xs font-bold text-blue-600">$323</span>
+        </div>
+      </div>
+      <div class="text-xs text-gray-400 text-center mt-2">※ W4는 진행 중 (4/3 기준)</div>
+    </div>
+
+    <!-- 하단 네비 -->
+    <div class="page-nav">
+      <a href="B2-plan-recommend.html">← B2 플랜 추천</a>
+      <a href="B4-tool-visibility.html">B4 도구 가시성 →</a>
+    </div>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B1 개인 사용량 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 탑 네비게이션 -->
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space">
+      <span>🏢</span> Acme Corp
+    </div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>김개발</span>
+      <div class="topnav-avatar">김</div>
+    </div>
+  </nav>
+
+  <!-- 사이드바 -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">📊</span> Dashboard
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🤖</span> Assets
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🔑</span> Keys
+      </a>
+      <a class="sidebar-item active" href="#">
+        <span class="sidebar-item-icon">📈</span> Usage
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Settings</div>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🔒</span> Security
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">⚙️</span> Settings
+      </a>
+    </div>
+  </aside>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="main-content">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>B. 비용과 플랜</span>
+      <span class="breadcrumb-sep"></span>
+      <span>B1 개인 사용량</span>
+    </div>
+
+    <!-- 시나리오 뱃지 + 헤더 -->
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">B1</span>
+        <span class="badge badge-info">Fragment 073</span>
+      </div>
+      <h1>내 AI 사용량</h1>
+      <p>"내가 이번 달에 얼마나 쓰고 있는지, 한도에 얼마나 가까운지 바로 알고 싶어요."</p>
+    </div>
+
+    <!-- 알림 배너 -->
+    <div class="alert alert-warning">
+      <span>⚠️</span>
+      <span>이번 달 사용량이 한도의 <strong>84%</strong>에 도달했습니다. 잔여 한도: <strong>$16.00</strong></span>
+    </div>
+
+    <!-- 요약 카드 3개 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <!-- 오늘 사용량 -->
+      <div class="card">
+        <div class="text-sm text-gray-500 mb-1">오늘 사용량</div>
+        <div class="text-2xl font-bold text-gray-900">$3.85</div>
+        <div class="text-xs text-gray-400 mt-1">22건 요청 · 평균 $0.18/건</div>
+      </div>
+      <!-- 이번 달 사용량 -->
+      <div class="card">
+        <div class="text-sm text-gray-500 mb-1">이번 달 사용량</div>
+        <div class="text-2xl font-bold text-gray-900">$84.00</div>
+        <div class="flex items-center gap-2 mt-2">
+          <div class="progress-bar flex-1">
+            <div class="progress-fill bg-amber-500" style="width: 84%"></div>
+          </div>
+          <span class="text-xs font-medium text-gray-500">$100 한도</span>
+        </div>
+      </div>
+      <!-- 지난달 대비 -->
+      <div class="card">
+        <div class="text-sm text-gray-500 mb-1">지난달 대비</div>
+        <div class="flex items-end gap-2">
+          <span class="text-2xl font-bold text-gray-900">+12%</span>
+          <span class="text-sm text-red-500">↑</span>
+        </div>
+        <div class="text-xs text-gray-400 mt-1">지난달 동기: $75.00</div>
+      </div>
+    </div>
+
+    <!-- 7일 추이 차트 (CSS bar chart) -->
+    <div class="card mb-6">
+      <div class="card-title">최근 7일 사용 추이</div>
+      <div class="flex items-end gap-3 h-40 px-4 pb-2">
+        <!-- 각 바 -->
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-blue-500 rounded-t" style="height: 45%"></div>
+          <span class="text-xs text-gray-400">3/28</span>
+          <span class="text-xs font-medium">$4.2</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-blue-500 rounded-t" style="height: 62%"></div>
+          <span class="text-xs text-gray-400">3/29</span>
+          <span class="text-xs font-medium">$5.8</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-blue-500 rounded-t" style="height: 30%"></div>
+          <span class="text-xs text-gray-400">3/30</span>
+          <span class="text-xs font-medium">$2.8</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-blue-500 rounded-t" style="height: 55%"></div>
+          <span class="text-xs text-gray-400">3/31</span>
+          <span class="text-xs font-medium">$5.1</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-blue-500 rounded-t" style="height: 72%"></div>
+          <span class="text-xs text-gray-400">4/1</span>
+          <span class="text-xs font-medium">$6.7</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-blue-500 rounded-t" style="height: 48%"></div>
+          <span class="text-xs text-gray-400">4/2</span>
+          <span class="text-xs font-medium">$4.5</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-blue-600 rounded-t border-2 border-blue-700" style="height: 40%"></div>
+          <span class="text-xs text-blue-600 font-medium">오늘</span>
+          <span class="text-xs font-bold text-blue-600">$3.9</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 모델별 분해 -->
+    <div class="card mb-6">
+      <div class="card-title">모델별 사용 분해 (이번 달)</div>
+      <div class="space-y-2 mt-3">
+        <div class="bar-chart-row">
+          <span class="bar-label">Claude Sonnet</span>
+          <div class="bar-track">
+            <div class="bar-fill bg-blue-500" style="width: 52%"></div>
+          </div>
+          <span class="bar-value text-blue-600">$43.68</span>
+        </div>
+        <div class="bar-chart-row">
+          <span class="bar-label">Claude Opus</span>
+          <div class="bar-track">
+            <div class="bar-fill bg-purple-500" style="width: 30%"></div>
+          </div>
+          <span class="bar-value text-purple-600">$25.20</span>
+        </div>
+        <div class="bar-chart-row">
+          <span class="bar-label">Claude Haiku</span>
+          <div class="bar-track">
+            <div class="bar-fill bg-green-500" style="width: 12%"></div>
+          </div>
+          <span class="bar-value text-green-600">$10.08</span>
+        </div>
+        <div class="bar-chart-row">
+          <span class="bar-label">GPT-4o</span>
+          <div class="bar-track">
+            <div class="bar-fill bg-gray-500" style="width: 6%"></div>
+          </div>
+          <span class="bar-value text-gray-600">$5.04</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 최근 요청 테이블 -->
+    <div class="card">
+      <div class="card-title">최근 요청</div>
+      <table class="data-table mt-2">
+        <thead>
+          <tr>
+            <th>시간</th>
+            <th>모델</th>
+            <th>토큰 (in/out)</th>
+            <th>비용</th>
+            <th>도구</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-gray-500 text-sm">14:32</td>
+            <td><span class="badge badge-info">Sonnet</span></td>
+            <td class="text-sm">1,240 / 820</td>
+            <td class="font-medium">$0.24</td>
+            <td class="text-sm text-gray-500">Claude Code</td>
+          </tr>
+          <tr>
+            <td class="text-gray-500 text-sm">14:28</td>
+            <td><span class="badge badge-info">Sonnet</span></td>
+            <td class="text-sm">980 / 450</td>
+            <td class="font-medium">$0.18</td>
+            <td class="text-sm text-gray-500">Claude Code</td>
+          </tr>
+          <tr>
+            <td class="text-gray-500 text-sm">14:15</td>
+            <td><span class="badge" style="background:#F3E8FF;color:#7C3AED">Opus</span></td>
+            <td class="text-sm">2,100 / 1,500</td>
+            <td class="font-medium">$0.72</td>
+            <td class="text-sm text-gray-500">Cursor</td>
+          </tr>
+          <tr>
+            <td class="text-gray-500 text-sm">13:52</td>
+            <td><span class="badge badge-success">Haiku</span></td>
+            <td class="text-sm">640 / 210</td>
+            <td class="font-medium">$0.02</td>
+            <td class="text-sm text-gray-500">API 직접</td>
+          </tr>
+          <tr>
+            <td class="text-gray-500 text-sm">13:41</td>
+            <td><span class="badge badge-info">Sonnet</span></td>
+            <td class="text-sm">1,850 / 920</td>
+            <td class="font-medium">$0.31</td>
+            <td class="text-sm text-gray-500">Claude Code</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 하단 네비 -->
+    <div class="page-nav">
+      <a href="../index.html">← 시나리오 목록</a>
+      <a href="B2-plan-recommend.html">B2 플랜 추천 →</a>
+    </div>
+
+  </main>
+
+</body>
+</html>

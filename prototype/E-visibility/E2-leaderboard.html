@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E2 리더보드 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space"><span>🏢</span> Acme Corp</div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>김개발</span>
+      <div class="topnav-avatar">김</div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reports</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📈</span> ROI Report</a>
+      <a class="sidebar-item active" href="#"><span class="sidebar-item-icon">🏆</span> Leaderboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🤖</span> Assets</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔑</span> Keys</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📈</span> Usage</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>E. 가시성과 효과 측정</span>
+      <span class="breadcrumb-sep"></span>
+      <span>E2 리더보드</span>
+    </div>
+
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">E2</span>
+        <span class="badge badge-info">Fragment 087</span>
+      </div>
+      <h1>AI 활용 리더보드</h1>
+      <p>"다른 사람은 AI를 어떻게 활용하고 있는지 궁금해요."</p>
+    </div>
+
+    <!-- 감시 아닌 지원 배너 -->
+    <div class="alert alert-info mb-6">
+      <span>🤝</span>
+      <span>이 리더보드는 <strong>감시가 아닌 지원</strong> 목적입니다. AI 활용 노하우를 공유하고, 덜 활용하는 동료를 도와주기 위한 도구입니다.</span>
+    </div>
+
+    <!-- 내 요약 카드 -->
+    <div class="card mb-6 border-2 border-blue-200 bg-blue-50/30">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xl font-bold">김</div>
+        <div class="flex-1">
+          <div class="font-bold text-gray-900">내 활동 요약 (3월)</div>
+          <div class="grid grid-cols-4 gap-4 mt-2">
+            <div>
+              <div class="text-xl font-bold text-gray-900">142</div>
+              <div class="text-xs text-gray-500">세션</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-gray-900">847</div>
+              <div class="text-xs text-gray-500">요청</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-gray-900">38h</div>
+              <div class="text-xs text-gray-500">절감 시간</div>
+            </div>
+            <div>
+              <div class="text-xl font-bold text-blue-600">2위</div>
+              <div class="text-xs text-gray-500">팀 순위</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 팀 리더보드 -->
+    <div class="card mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="card-title mb-0">팀 리더보드 (3월)</div>
+        <select class="text-sm border border-gray-300 rounded px-2 py-1">
+          <option>세션 수 기준</option>
+          <option>요청 수 기준</option>
+          <option>절감 시간 기준</option>
+        </select>
+      </div>
+      <div class="space-y-2">
+        <!-- 1위 -->
+        <div class="flex items-center gap-3 p-3 bg-amber-50 border border-amber-200 rounded-lg">
+          <span class="text-xl">🥇</span>
+          <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-sm">김S</div>
+          <div class="flex-1">
+            <div class="font-medium">김시니어</div>
+            <div class="text-xs text-gray-500">Senior Dev</div>
+          </div>
+          <div class="text-right">
+            <div class="font-bold text-gray-900">168 세션</div>
+            <div class="text-xs text-gray-500">1,024 요청 · 45h 절감</div>
+          </div>
+        </div>
+        <!-- 2위 (나) -->
+        <div class="flex items-center gap-3 p-3 bg-blue-50 border-2 border-blue-300 rounded-lg">
+          <span class="text-xl">🥈</span>
+          <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">김</div>
+          <div class="flex-1">
+            <div class="font-medium text-blue-700">김개발 (나)</div>
+            <div class="text-xs text-gray-500">Developer</div>
+          </div>
+          <div class="text-right">
+            <div class="font-bold text-blue-700">142 세션</div>
+            <div class="text-xs text-gray-500">847 요청 · 38h 절감</div>
+          </div>
+        </div>
+        <!-- 3위 -->
+        <div class="flex items-center gap-3 p-3 bg-orange-50 border border-orange-200 rounded-lg">
+          <span class="text-xl">🥉</span>
+          <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-sm">이F</div>
+          <div class="flex-1">
+            <div class="font-medium">이풀스택</div>
+            <div class="text-xs text-gray-500">Full-stack Dev</div>
+          </div>
+          <div class="text-right">
+            <div class="font-bold text-gray-900">128 세션</div>
+            <div class="text-xs text-gray-500">756 요청 · 34h 절감</div>
+          </div>
+        </div>
+        <!-- 4위 -->
+        <div class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+          <span class="text-lg text-gray-400 w-7 text-center">4</span>
+          <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-sm">정D</div>
+          <div class="flex-1">
+            <div class="font-medium">정데이터</div>
+            <div class="text-xs text-gray-500">Data Engineer</div>
+          </div>
+          <div class="text-right">
+            <div class="font-bold text-gray-900">95 세션</div>
+            <div class="text-xs text-gray-500">534 요청 · 25h 절감</div>
+          </div>
+        </div>
+        <!-- 5위 -->
+        <div class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+          <span class="text-lg text-gray-400 w-7 text-center">5</span>
+          <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-sm">한I</div>
+          <div class="flex-1">
+            <div class="font-medium">한인프라</div>
+            <div class="text-xs text-gray-500">DevOps</div>
+          </div>
+          <div class="text-right">
+            <div class="font-bold text-gray-900">78 세션</div>
+            <div class="text-xs text-gray-500">412 요청 · 20h 절감</div>
+          </div>
+        </div>
+        <!-- 6위 -->
+        <div class="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+          <span class="text-lg text-gray-400 w-7 text-center">6</span>
+          <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-sm">박P</div>
+          <div class="flex-1">
+            <div class="font-medium">박기획</div>
+            <div class="text-xs text-gray-500">PM</div>
+          </div>
+          <div class="text-right">
+            <div class="font-bold text-gray-900">45 세션</div>
+            <div class="text-xs text-gray-500">210 요청 · 12h 절감</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 활동 히트맵 -->
+    <div class="card mb-6">
+      <div class="card-title">내 활동 히트맵 (최근 4주)</div>
+      <div class="mt-4 overflow-x-auto">
+        <div class="flex gap-1 min-w-max">
+          <!-- 월~금 × 4주 -->
+          <div class="flex flex-col gap-1">
+            <span class="text-xs text-gray-400 h-4">월</span>
+            <span class="text-xs text-gray-400 h-4">화</span>
+            <span class="text-xs text-gray-400 h-4">수</span>
+            <span class="text-xs text-gray-400 h-4">목</span>
+            <span class="text-xs text-gray-400 h-4">금</span>
+          </div>
+          <!-- W1 -->
+          <div class="flex flex-col gap-1">
+            <div class="w-6 h-4 bg-blue-200 rounded-sm" title="3건"></div>
+            <div class="w-6 h-4 bg-blue-400 rounded-sm" title="8건"></div>
+            <div class="w-6 h-4 bg-blue-600 rounded-sm" title="15건"></div>
+            <div class="w-6 h-4 bg-blue-300 rounded-sm" title="6건"></div>
+            <div class="w-6 h-4 bg-blue-500 rounded-sm" title="12건"></div>
+          </div>
+          <!-- W2 -->
+          <div class="flex flex-col gap-1">
+            <div class="w-6 h-4 bg-blue-500 rounded-sm" title="11건"></div>
+            <div class="w-6 h-4 bg-blue-600 rounded-sm" title="18건"></div>
+            <div class="w-6 h-4 bg-blue-400 rounded-sm" title="9건"></div>
+            <div class="w-6 h-4 bg-blue-700 rounded-sm" title="22건"></div>
+            <div class="w-6 h-4 bg-blue-300 rounded-sm" title="5건"></div>
+          </div>
+          <!-- W3 -->
+          <div class="flex flex-col gap-1">
+            <div class="w-6 h-4 bg-blue-400 rounded-sm" title="7건"></div>
+            <div class="w-6 h-4 bg-blue-200 rounded-sm" title="3건"></div>
+            <div class="w-6 h-4 bg-blue-600 rounded-sm" title="16건"></div>
+            <div class="w-6 h-4 bg-blue-500 rounded-sm" title="13건"></div>
+            <div class="w-6 h-4 bg-blue-700 rounded-sm" title="20건"></div>
+          </div>
+          <!-- W4 -->
+          <div class="flex flex-col gap-1">
+            <div class="w-6 h-4 bg-blue-500 rounded-sm" title="14건"></div>
+            <div class="w-6 h-4 bg-blue-600 rounded-sm" title="17건"></div>
+            <div class="w-6 h-4 bg-blue-700 rounded-sm" title="22건"></div>
+            <div class="w-6 h-4 bg-gray-100 rounded-sm" title="오늘"></div>
+            <div class="w-6 h-4 bg-gray-100 rounded-sm" title=""></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 mt-2 text-xs text-gray-400">
+          <span>적음</span>
+          <div class="w-4 h-3 bg-blue-100 rounded-sm"></div>
+          <div class="w-4 h-3 bg-blue-300 rounded-sm"></div>
+          <div class="w-4 h-3 bg-blue-500 rounded-sm"></div>
+          <div class="w-4 h-3 bg-blue-700 rounded-sm"></div>
+          <span>많음</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 사용 패턴 인사이트 -->
+    <div class="card">
+      <div class="card-title">내 사용 패턴 인사이트</div>
+      <div class="space-y-3 mt-3">
+        <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+          <span>💡</span>
+          <span class="text-sm">가장 활발한 시간: <strong>오후 2-4시</strong> (전체 세션의 38%)</span>
+        </div>
+        <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+          <span>📌</span>
+          <span class="text-sm">주 사용 케이스: <strong>코드리뷰</strong>(42%), <strong>버그 수정</strong>(28%), <strong>테스트 생성</strong>(18%)</span>
+        </div>
+        <div class="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+          <span>🏆</span>
+          <span class="text-sm">지난 주 대비 세션 <strong>+15%</strong> 증가 — 꾸준히 활용도가 높아지고 있어요!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <a href="E1-roi-report.html">← E1 ROI 리포트</a>
+      <a href="../index.html">시나리오 목록 →</a>
+    </div>
+  </main>
+
+</body>
+</html>

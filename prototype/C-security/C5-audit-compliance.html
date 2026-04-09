@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C5 감사/컴플라이언스 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space"><span>🏢</span> Acme Corp</div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>윤보안</span>
+      <div class="topnav-avatar">윤</div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🤖</span> Assets</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔑</span> Keys</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📈</span> Usage</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Settings</div>
+      <a class="sidebar-item active" href="#"><span class="sidebar-item-icon">🔒</span> Security</a>
+      <a class="sidebar-sub-item sidebar-item active" href="#">📋 감사 로그</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>C. 보안과 거버넌스</span>
+      <span class="breadcrumb-sep"></span>
+      <span>C5 감사/컴플라이언스</span>
+    </div>
+
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">C5</span>
+        <span class="badge badge-info">Fragment 077</span>
+      </div>
+      <h1>감사 로그 & 컴플라이언스</h1>
+      <p>"AI 기본법 유예기간이 끝나면, 우리 AI 사용 이력을 감사에 제출해야 합니다."</p>
+    </div>
+
+    <!-- 컴플라이언스 상태 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="card border-l-4 border-l-green-500">
+        <div class="text-sm text-gray-500 mb-1">전체 준수율</div>
+        <div class="text-2xl font-bold text-green-600">78%</div>
+        <div class="progress-bar mt-2">
+          <div class="progress-fill bg-green-500" style="width: 78%"></div>
+        </div>
+      </div>
+      <div class="card border-l-4 border-l-blue-500">
+        <div class="text-sm text-gray-500 mb-1">감사 로그 보관</div>
+        <div class="text-2xl font-bold text-blue-600">90일</div>
+        <div class="text-xs text-gray-400 mt-1">권장: 1년</div>
+      </div>
+      <div class="card border-l-4 border-l-amber-500">
+        <div class="text-sm text-gray-500 mb-1">미해결 항목</div>
+        <div class="text-2xl font-bold text-amber-600">4건</div>
+        <div class="text-xs text-gray-400 mt-1">위험 2 / 경고 2</div>
+      </div>
+    </div>
+
+    <!-- AI 기본법 체크리스트 -->
+    <div class="card mb-6">
+      <div class="card-title">AI 기본법 준수 체크리스트</div>
+      <div class="text-xs text-gray-400 mb-4">2026년 시행 예정 · 유예기간 내 준비 권장</div>
+      <div class="space-y-2">
+        <div class="flex items-center gap-3 p-2 bg-green-50 rounded">
+          <span class="text-green-500">✓</span>
+          <span class="text-sm flex-1">AI 사용 현황 기록 및 보존</span>
+          <span class="badge badge-success">충족</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 bg-green-50 rounded">
+          <span class="text-green-500">✓</span>
+          <span class="text-sm flex-1">AI 입출력 데이터 보호 (필터링)</span>
+          <span class="badge badge-success">충족</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 bg-green-50 rounded">
+          <span class="text-green-500">✓</span>
+          <span class="text-sm flex-1">AI 서비스 제공자 정보 기록</span>
+          <span class="badge badge-success">충족</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 bg-green-50 rounded">
+          <span class="text-green-500">✓</span>
+          <span class="text-sm flex-1">사용자 접근 권한 관리</span>
+          <span class="badge badge-success">충족</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 bg-green-50 rounded">
+          <span class="text-green-500">✓</span>
+          <span class="text-sm flex-1">AI 사용 목적 명시</span>
+          <span class="badge badge-success">충족</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 bg-amber-50 rounded">
+          <span class="text-amber-500">△</span>
+          <span class="text-sm flex-1">AI 의사결정 기록 (Explainability)</span>
+          <span class="badge badge-warning">부분 충족</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 bg-amber-50 rounded">
+          <span class="text-amber-500">△</span>
+          <span class="text-sm flex-1">AI 위험 평가 수행</span>
+          <span class="badge badge-warning">미수행</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 bg-red-50 rounded">
+          <span class="text-red-500">✗</span>
+          <span class="text-sm flex-1">인간 감독 체계 수립</span>
+          <span class="badge badge-danger">미충족</span>
+        </div>
+        <div class="flex items-center gap-3 p-2 bg-red-50 rounded">
+          <span class="text-red-500">✗</span>
+          <span class="text-sm flex-1">감사 보고서 자동 생성</span>
+          <span class="badge badge-danger">미충족</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 활동 로그 테이블 -->
+    <div class="card mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="card-title mb-0">활동 로그</div>
+        <div class="flex items-center gap-2">
+          <select class="text-sm border border-gray-300 rounded px-2 py-1">
+            <option>모든 이벤트</option>
+            <option>보안 이벤트</option>
+            <option>정책 변경</option>
+            <option>접근 이벤트</option>
+          </select>
+          <button class="text-sm bg-blue-600 text-white px-3 py-1.5 rounded hover:bg-blue-700">Export</button>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>시간</th>
+            <th>사용자</th>
+            <th>이벤트</th>
+            <th>상세</th>
+            <th>위험도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-sm text-gray-500">14:32:15</td>
+            <td class="text-sm">김시니어</td>
+            <td class="text-sm">시크릿 차단</td>
+            <td class="text-sm text-gray-500">AWS 키 감지 → 전송 차단</td>
+            <td><span class="badge badge-danger">높음</span></td>
+          </tr>
+          <tr>
+            <td class="text-sm text-gray-500">14:28:03</td>
+            <td class="text-sm">김주니어</td>
+            <td class="text-sm">PII 마스킹</td>
+            <td class="text-sm text-gray-500">이메일 2건 마스킹 처리</td>
+            <td><span class="badge badge-warning">중간</span></td>
+          </tr>
+          <tr>
+            <td class="text-sm text-gray-500">13:45:22</td>
+            <td class="text-sm">박매니저</td>
+            <td class="text-sm">정책 변경</td>
+            <td class="text-sm text-gray-500">팀 예산 한도 $2,500→$3,000 변경</td>
+            <td><span class="badge badge-info">정보</span></td>
+          </tr>
+          <tr>
+            <td class="text-sm text-gray-500">12:10:44</td>
+            <td class="text-sm">한인프라</td>
+            <td class="text-sm">키 생성</td>
+            <td class="text-sm text-gray-500">신규 API 키 발급 (프로젝트: 모니터링)</td>
+            <td><span class="badge badge-info">정보</span></td>
+          </tr>
+          <tr>
+            <td class="text-sm text-gray-500">11:30:18</td>
+            <td class="text-sm">시스템</td>
+            <td class="text-sm">이상 감지</td>
+            <td class="text-sm text-gray-500">김주니어 일일 사용량 3.3x 초과</td>
+            <td><span class="badge badge-danger">높음</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Export -->
+    <div class="card bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+      <div class="flex items-center gap-4">
+        <span class="text-3xl">📤</span>
+        <div class="flex-1">
+          <div class="font-bold text-gray-900 mb-1">감사 보고서 생성</div>
+          <p class="text-sm text-gray-600">기간을 지정하여 CSV/PDF 감사 보고서를 생성합니다. AI 기본법 제출용 양식 포함.</p>
+        </div>
+        <button class="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-blue-700 transition whitespace-nowrap">
+          보고서 생성
+        </button>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <a href="C4-key-context.html">← C4 키 맥락 추적</a>
+      <a href="../D-org-rules/D1-policy-auto.html">D1 정책 자동 적용 →</a>
+    </div>
+  </main>
+
+</body>
+</html>

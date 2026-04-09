@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C3 단계적 거버넌스 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space"><span>🏢</span> Acme Corp</div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>박매니저</span>
+      <div class="topnav-avatar">박</div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🤖</span> Assets</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔑</span> Keys</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📈</span> Usage</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Settings</div>
+      <a class="sidebar-item active" href="#"><span class="sidebar-item-icon">🔒</span> Security</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>C. 보안과 거버넌스</span>
+      <span class="breadcrumb-sep"></span>
+      <span>C3 단계적 거버넌스</span>
+    </div>
+
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">C3</span>
+        <span class="badge badge-info">Fragment 086, 063</span>
+      </div>
+      <h1>단계적 거버넌스</h1>
+      <p>"거버넌스가 없으면 불안하고, 과하면 쓰기 싫어져요. 우리 규모에 맞는 걸 알려주세요."</p>
+    </div>
+
+    <!-- 현재 위치 알림 -->
+    <div class="alert alert-info mb-6">
+      <span>📍</span>
+      <span>현재 <strong>AI 사용자 8명</strong> · 추천 거버넌스 레벨: <strong>Growth</strong></span>
+    </div>
+
+    <!-- 3단계 티어 카드 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+
+      <!-- Starter -->
+      <div class="card opacity-60">
+        <div class="text-center mb-4">
+          <span class="text-3xl">🌱</span>
+          <div class="text-lg font-bold text-gray-900 mt-2">Starter</div>
+          <div class="text-sm text-gray-500">1~5명</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex items-center gap-2"><span class="text-green-500">✓</span> 개인 사용량 조회</div>
+          <div class="flex items-center gap-2"><span class="text-green-500">✓</span> 기본 API 키 관리</div>
+          <div class="flex items-center gap-2"><span class="text-green-500">✓</span> 월 예산 한도 설정</div>
+          <div class="flex items-center gap-2 text-gray-400"><span>—</span> 팀 대시보드</div>
+          <div class="flex items-center gap-2 text-gray-400"><span>—</span> 데이터 필터링</div>
+          <div class="flex items-center gap-2 text-gray-400"><span>—</span> 감사 로그</div>
+          <div class="flex items-center gap-2 text-gray-400"><span>—</span> 정책 자동 적용</div>
+        </div>
+        <div class="mt-4 text-center">
+          <span class="badge badge-neutral">완료됨</span>
+        </div>
+      </div>
+
+      <!-- Growth (현재) -->
+      <div class="card border-2 border-blue-500 relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+          <span class="bg-blue-600 text-white text-xs font-bold px-4 py-1 rounded-full">You're here</span>
+        </div>
+        <div class="text-center mb-4 mt-2">
+          <span class="text-3xl">🌿</span>
+          <div class="text-lg font-bold text-blue-700 mt-2">Growth</div>
+          <div class="text-sm text-gray-500">5~20명</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex items-center gap-2 text-gray-400"><span class="text-green-500">✓</span> Starter 전체 포함</div>
+          <div class="flex items-center gap-2"><span class="text-green-500">✓</span> <strong>팀 예산 대시보드</strong></div>
+          <div class="flex items-center gap-2"><span class="text-green-500">✓</span> <strong>역할별 한도 설정</strong></div>
+          <div class="flex items-center gap-2"><span class="text-green-500">✓</span> <strong>이상 사용 알림</strong></div>
+          <div class="flex items-center gap-2"><span class="text-blue-500">🔜</span> <strong>도구별 가시성</strong></div>
+          <div class="flex items-center gap-2"><span class="text-blue-500">🔜</span> <strong>키 맥락 추적</strong></div>
+          <div class="flex items-center gap-2 text-gray-400"><span>—</span> 정책 자동 적용</div>
+        </div>
+        <div class="mt-4">
+          <div class="text-xs text-gray-500 mb-2 text-center">활성화 진행률</div>
+          <div class="progress-bar" style="height: 8px">
+            <div class="progress-fill bg-blue-500" style="width: 60%"></div>
+          </div>
+          <div class="text-xs text-blue-600 text-center mt-1">4/7 기능 활성</div>
+        </div>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="card opacity-75 bg-gray-50">
+        <div class="text-center mb-4">
+          <span class="text-3xl">🏢</span>
+          <div class="text-lg font-bold text-gray-700 mt-2">Enterprise</div>
+          <div class="text-sm text-gray-500">20명+</div>
+        </div>
+        <div class="space-y-2 text-sm">
+          <div class="flex items-center gap-2 text-gray-400"><span class="text-green-500">✓</span> Growth 전체 포함</div>
+          <div class="flex items-center gap-2 text-gray-500"><span>🔒</span> 데이터 필터링 (PII)</div>
+          <div class="flex items-center gap-2 text-gray-500"><span>🔒</span> 감사 로그 + Export</div>
+          <div class="flex items-center gap-2 text-gray-500"><span>🔒</span> 정책 자동 적용</div>
+          <div class="flex items-center gap-2 text-gray-500"><span>🔒</span> 프롬프트 Registry</div>
+          <div class="flex items-center gap-2 text-gray-500"><span>🔒</span> 컴플라이언스 (AI기본법)</div>
+          <div class="flex items-center gap-2 text-gray-500"><span>🔒</span> SSO + RBAC</div>
+        </div>
+        <div class="mt-4 text-center">
+          <button class="text-sm text-blue-600 hover:underline">미리보기</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 다음 단계 추천 -->
+    <div class="card mb-6">
+      <div class="card-title">다음 활성화 추천</div>
+      <div class="space-y-3 mt-3">
+        <div class="flex items-center justify-between p-3 border border-blue-200 bg-blue-50 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-blue-500">🔧</span>
+            <div>
+              <div class="font-medium text-sm">도구별 가시성</div>
+              <div class="text-xs text-gray-500">Claude Code/Cursor 사용량을 통합 집계</div>
+            </div>
+          </div>
+          <button class="text-sm bg-blue-600 text-white px-4 py-1.5 rounded-lg hover:bg-blue-700">활성화</button>
+        </div>
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-gray-400">🔑</span>
+            <div>
+              <div class="font-medium text-sm">키 맥락 추적</div>
+              <div class="text-xs text-gray-500">API 키에 프로젝트·사용자 메타데이터 연결</div>
+            </div>
+          </div>
+          <button class="text-sm border border-gray-300 text-gray-600 px-4 py-1.5 rounded-lg hover:bg-gray-50">활성화</button>
+        </div>
+        <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-gray-400">📊</span>
+            <div>
+              <div class="font-medium text-sm">플랜 추천 엔진</div>
+              <div class="text-xs text-gray-500">사용 패턴 분석 기반 최적 플랜 자동 추천</div>
+            </div>
+          </div>
+          <button class="text-sm border border-gray-300 text-gray-600 px-4 py-1.5 rounded-lg hover:bg-gray-50">활성화</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 규모 성장 시 자동 안내 -->
+    <div class="card bg-gradient-to-r from-purple-50 to-indigo-50 border-purple-200">
+      <div class="flex items-center gap-4">
+        <span class="text-3xl">📈</span>
+        <div class="flex-1">
+          <div class="font-bold text-gray-900 mb-1">규모가 커지면 자동으로 안내해요</div>
+          <p class="text-sm text-gray-600">AI 사용자가 20명을 초과하면 Enterprise 기능 활성화를 자동으로 제안합니다. 지금은 Growth에 집중하세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <a href="C2-data-filter.html">← C2 데이터 필터링</a>
+      <a href="C4-key-context.html">C4 키 맥락 추적 →</a>
+    </div>
+  </main>
+
+</body>
+</html>

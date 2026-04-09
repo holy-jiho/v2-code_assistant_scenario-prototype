@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C1 조직 경로 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space"><span>🏢</span> Acme Corp</div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>윤보안</span>
+      <div class="topnav-avatar">윤</div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🤖</span> Assets</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔑</span> Keys</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📈</span> Usage</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Settings</div>
+      <a class="sidebar-item active" href="#"><span class="sidebar-item-icon">🔒</span> Security</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>C. 보안과 거버넌스</span>
+      <span class="breadcrumb-sep"></span>
+      <span>C1 조직 경로</span>
+    </div>
+
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">C1</span>
+        <span class="badge badge-info">Fragment 077</span>
+      </div>
+      <h1>조직 경로 vs 개인 구독</h1>
+      <p>"개인 카드로 Claude를 결제하고, 회사 코드를 넣고 있어요. 조직 경로가 더 편해야 Shadow AI를 막을 수 있습니다."</p>
+    </div>
+
+    <!-- Shadow AI 경고 -->
+    <div class="alert alert-danger mb-6">
+      <span>🚨</span>
+      <span><strong>Shadow AI 감지:</strong> 조직 외부 API 키로 추정되는 트래픽이 발견되었습니다 (3건/일 평균). 조직 경로를 안내하세요.</span>
+    </div>
+
+    <!-- 비교 카드 -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <!-- 개인 구독 (현재 문제) -->
+      <div class="card border-2 border-red-200 bg-red-50/30">
+        <div class="text-center mb-4">
+          <span class="text-3xl">👤</span>
+          <div class="text-lg font-bold text-red-700 mt-2">개인 구독 (Shadow AI)</div>
+          <div class="text-sm text-gray-500">현재 일부 팀원이 사용 중</div>
+        </div>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center gap-2 text-red-600">
+            <span>✗</span> 회사 코드가 개인 계정으로 유출
+          </div>
+          <div class="flex items-center gap-2 text-red-600">
+            <span>✗</span> 사용량/비용 파악 불가
+          </div>
+          <div class="flex items-center gap-2 text-red-600">
+            <span>✗</span> 보안 정책 적용 불가
+          </div>
+          <div class="flex items-center gap-2 text-red-600">
+            <span>✗</span> 감사 로그 없음
+          </div>
+          <div class="flex items-center gap-2 text-red-600">
+            <span>✗</span> 직원 퇴사 시 데이터 회수 불가
+          </div>
+        </div>
+      </div>
+
+      <!-- 조직 경로 (추천) -->
+      <div class="card border-2 border-green-500">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+        </div>
+        <div class="text-center mb-4">
+          <span class="text-3xl">🏢</span>
+          <div class="text-lg font-bold text-green-700 mt-2">조직 경로 (Gateway)</div>
+          <div class="text-sm text-gray-500">Letsur Platform 경유</div>
+        </div>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center gap-2 text-green-600">
+            <span>✓</span> 모든 트래픽이 조직 Gateway 경유
+          </div>
+          <div class="flex items-center gap-2 text-green-600">
+            <span>✓</span> 실시간 사용량/비용 가시성
+          </div>
+          <div class="flex items-center gap-2 text-green-600">
+            <span>✓</span> 보안 정책 자동 적용 (PII 마스킹 등)
+          </div>
+          <div class="flex items-center gap-2 text-green-600">
+            <span>✓</span> 완전한 감사 로그
+          </div>
+          <div class="flex items-center gap-2 text-green-600">
+            <span>✓</span> 퇴사 시 즉시 접근 차단
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 원클릭 전환 -->
+    <div class="card mb-6">
+      <div class="card-title">원클릭 Gateway 연결</div>
+      <p class="text-sm text-gray-500 mb-4">개발자가 기존 도구(Claude Code, Cursor)에서 1분 내 조직 경로로 전환할 수 있습니다.</p>
+
+      <div class="space-y-3">
+        <!-- Claude Code 연결 -->
+        <div class="border border-gray-200 rounded-lg p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span>⌨️</span>
+              <span class="font-medium">Claude Code</span>
+            </div>
+            <span class="badge badge-success">간단 설정</span>
+          </div>
+          <div class="bg-gray-900 text-green-400 rounded-lg p-3 font-mono text-sm">
+            <div class="text-gray-500 text-xs mb-1"># .claude/settings.json에 추가</div>
+            <div>"apiBaseUrl": "https://gw.acme.letsur.io/v1"</div>
+          </div>
+          <button class="mt-3 text-sm text-blue-600 hover:underline">자동 설정 스크립트 복사</button>
+        </div>
+
+        <!-- Cursor 연결 -->
+        <div class="border border-gray-200 rounded-lg p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span>🖱️</span>
+              <span class="font-medium">Cursor</span>
+            </div>
+            <span class="badge badge-success">간단 설정</span>
+          </div>
+          <div class="bg-gray-900 text-green-400 rounded-lg p-3 font-mono text-sm">
+            <div class="text-gray-500 text-xs mb-1"># Cursor Settings → OpenAI API Base URL</div>
+            <div>https://gw.acme.letsur.io/v1</div>
+          </div>
+          <button class="mt-3 text-sm text-blue-600 hover:underline">설정 가이드 보기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 전환 현황 -->
+    <div class="card">
+      <div class="card-title">팀 전환 현황</div>
+      <div class="mt-3">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm text-gray-500">조직 경로 사용률</span>
+          <span class="text-sm font-bold text-blue-600">67% (8/12명)</span>
+        </div>
+        <div class="progress-bar" style="height: 10px">
+          <div class="progress-fill bg-blue-500" style="width: 67%"></div>
+        </div>
+      </div>
+      <table class="data-table mt-4">
+        <thead>
+          <tr>
+            <th>이름</th>
+            <th>경로</th>
+            <th>최근 활동</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-medium">김시니어</td>
+            <td><span class="badge badge-success">조직 경로</span></td>
+            <td class="text-sm text-gray-500">2시간 전</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="font-medium">이풀스택</td>
+            <td><span class="badge badge-success">조직 경로</span></td>
+            <td class="text-sm text-gray-500">30분 전</td>
+            <td></td>
+          </tr>
+          <tr class="bg-red-50/50">
+            <td class="font-medium">김주니어</td>
+            <td><span class="badge badge-danger">개인 구독</span></td>
+            <td class="text-sm text-gray-500">1시간 전</td>
+            <td><button class="text-xs text-blue-600 hover:underline">전환 안내 발송</button></td>
+          </tr>
+          <tr class="bg-red-50/50">
+            <td class="font-medium">최디자인</td>
+            <td><span class="badge badge-danger">개인 구독</span></td>
+            <td class="text-sm text-gray-500">3시간 전</td>
+            <td><button class="text-xs text-blue-600 hover:underline">전환 안내 발송</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="page-nav">
+      <a href="../B-cost-plan/B4-tool-visibility.html">← B4 도구 가시성</a>
+      <a href="C2-data-filter.html">C2 데이터 필터링 →</a>
+    </div>
+  </main>
+
+</body>
+</html>

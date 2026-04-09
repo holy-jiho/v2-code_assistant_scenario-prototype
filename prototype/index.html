@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>v2 시나리오 프로토타입 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="shared/style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- 헤더 -->
+  <header class="bg-white border-b border-gray-200 px-8 py-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-blue-600 font-bold text-lg">Letsur</span>
+        <span class="text-gray-300">|</span>
+        <span class="text-gray-500 text-sm">v2 Scenario Prototype</span>
+      </div>
+      <h1 class="text-2xl font-bold text-gray-900 mb-2">Vibe Coders & Managers</h1>
+      <p class="text-gray-500 text-sm max-w-2xl">
+        Agentic coding tool을 조직 내에서 사용할 때 벌어지는 시나리오를, 플랫폼이 어떻게 풀 수 있는지 보여주는 프로토타입.
+        Pitch용 데모 — 17개 화면.
+      </p>
+    </div>
+  </header>
+
+  <!-- 시나리오 그리드 -->
+  <main class="max-w-6xl mx-auto px-8 py-8">
+
+    <!-- A. 진입과 온보딩 -->
+    <section class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 font-bold text-sm">A</span>
+        <h2 class="text-lg font-semibold text-gray-900">진입과 온보딩</h2>
+        <span class="text-gray-400 text-sm">— 시작할 수 있게</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="A-onboarding/A1-install-guide.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">A1</span>
+            <span class="font-medium text-gray-900">설치 가이드</span>
+          </div>
+          <p class="text-sm text-gray-500">비개발자가 터미널·git·Xcode에 막힐 때, 단계별로 안내하거나 대신 해결</p>
+          <div class="mt-3 text-xs text-gray-400">Fragment: 071</div>
+        </a>
+        <a href="A-onboarding/A2-first-success.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">A2</span>
+            <span class="font-medium text-gray-900">첫 성공 레시피</span>
+          </div>
+          <p class="text-sm text-gray-500">뭘 해야 하는지 모르고 실수가 두려울 때, 따라하면 되는 레시피 + 안전 환경</p>
+          <div class="mt-3 text-xs text-gray-400">Fragment: 088, 087</div>
+        </a>
+        <a href="A-onboarding/A3-pilot-dashboard.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">A3</span>
+            <span class="font-medium text-gray-900">파일럿 대시보드</span>
+          </div>
+          <p class="text-sm text-gray-500">매니저가 도입 근거가 없을 때, 파일럿 경로 + 효과 정량화</p>
+          <div class="mt-3 text-xs text-gray-400">Fragment: 075, 090</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- B. 비용과 플랜 -->
+    <section class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold text-sm">B</span>
+        <h2 class="text-lg font-semibold text-gray-900">비용과 플랜</h2>
+        <span class="text-gray-400 text-sm">— 비용을 통제할 수 있게</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="B-cost-plan/B1-personal-usage.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">B1</span>
+            <span class="font-medium text-gray-900">개인 사용량</span>
+          </div>
+          <p class="text-sm text-gray-500">내가 얼마 썼는지 실시간 조회 + 한도 접근 시 알림</p>
+          <div class="mt-3 text-xs text-gray-400">Fragment: 073</div>
+        </a>
+        <a href="B-cost-plan/B2-plan-recommend.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">B2</span>
+            <span class="font-medium text-gray-900">플랜 추천</span>
+          </div>
+          <p class="text-sm text-gray-500">사용 패턴 기반으로 API↔Pro↔Max 최적 플랜 추천</p>
+          <div class="mt-3 text-xs text-gray-400">Fragment: 074</div>
+        </a>
+        <a href="B-cost-plan/B3-team-budget.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">B3</span>
+            <span class="font-medium text-gray-900">팀 예산</span>
+          </div>
+          <p class="text-sm text-gray-500">팀원별 사용량 대시보드 + 한도 설정 + 이상 사용 알림</p>
+          <div class="mt-3 text-xs text-gray-400">Fragment: 021, 046</div>
+        </a>
+        <a href="B-cost-plan/B4-tool-visibility.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">B4</span>
+            <span class="font-medium text-gray-900">도구 가시성</span>
+          </div>
+          <p class="text-sm text-gray-500">Claude Code, Cursor 등 도구별 사용량/비용 통합 가시성</p>
+          <div class="mt-3 text-xs text-gray-400">Fragment: 076</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- C. 보안과 거버넌스 -->
+    <section class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-bold text-sm">C</span>
+        <h2 class="text-lg font-semibold text-gray-900">보안과 거버넌스</h2>
+        <span class="text-gray-400 text-sm">— 안전하게 쓸 수 있게</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <a href="C-security/C1-org-path.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">C1</span>
+            <span class="font-medium text-gray-900">조직 경로</span>
+          </div>
+          <p class="text-sm text-gray-500">개인 구독보다 편리한 조직 경로로 Shadow AI 해소</p>
+        </a>
+        <a href="C-security/C2-data-filter.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">C2</span>
+            <span class="font-medium text-gray-900">데이터 필터링</span>
+          </div>
+          <p class="text-sm text-gray-500">입출력 민감 정보 필터링 + 감사 기록</p>
+        </a>
+        <a href="C-security/C3-staged-governance.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">C3</span>
+            <span class="font-medium text-gray-900">단계적 거버넌스</span>
+          </div>
+          <p class="text-sm text-gray-500">사용 규모에 비례하는 거버넌스 (0~5명 ≠ 20명+)</p>
+        </a>
+        <a href="C-security/C4-key-context.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">C4</span>
+            <span class="font-medium text-gray-900">키 맥락 추적</span>
+          </div>
+          <p class="text-sm text-gray-500">키의 맥락(프로젝트·사용자)을 추적 + 만료 관리</p>
+        </a>
+        <a href="C-security/C5-audit-compliance.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">C5</span>
+            <span class="font-medium text-gray-900">감사/컴플라이언스</span>
+          </div>
+          <p class="text-sm text-gray-500">감사 로그 + AI 기본법 규제 대응</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- D. 조직 규칙과 도구 -->
+    <section class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-purple-100 text-purple-700 font-bold text-sm">D</span>
+        <h2 class="text-lg font-semibold text-gray-900">조직 규칙과 도구</h2>
+        <span class="text-gray-400 text-sm">— 조직답게 쓸 수 있게</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="D-org-rules/D1-policy-auto.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded">D1</span>
+            <span class="font-medium text-gray-900">정책 자동 적용</span>
+          </div>
+          <p class="text-sm text-gray-500">코드 변경 없이 보안 정책이 자동 적용되는 체계</p>
+        </a>
+        <a href="D-org-rules/D2-prompt-registry.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded">D2</span>
+            <span class="font-medium text-gray-900">프롬프트 Registry</span>
+          </div>
+          <p class="text-sm text-gray-500">도메인 지식을 조직 자산으로 버저닝·공유·관리</p>
+        </a>
+        <a href="D-org-rules/D3-tool-policy.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded">D3</span>
+            <span class="font-medium text-gray-900">도구 정책</span>
+          </div>
+          <p class="text-sm text-gray-500">Claude Code 등 Agentic tool에 조직 규칙 적용</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- E. 가시성과 효과 측정 -->
+    <section class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-100 text-rose-700 font-bold text-sm">E</span>
+        <h2 class="text-lg font-semibold text-gray-900">가시성과 효과 측정</h2>
+        <span class="text-gray-400 text-sm">— 보고 증명할 수 있게</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="E-visibility/E1-roi-report.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">E1</span>
+            <span class="font-medium text-gray-900">ROI 리포트</span>
+          </div>
+          <p class="text-sm text-gray-500">경영진에게 보여줄 수 있는 사용량 기반 투자 대비 효과 보고서</p>
+        </a>
+        <a href="E-visibility/E2-leaderboard.html" class="block bg-white border border-gray-200 rounded-lg p-5 hover:border-blue-300 hover:shadow-sm transition-all">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">E2</span>
+            <span class="font-medium text-gray-900">리더보드</span>
+          </div>
+          <p class="text-sm text-gray-500">개인 사용량 + 팀 활동 리더보드 (감시 아닌 지원 목적)</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 참조 -->
+    <footer class="border-t border-gray-200 pt-6 mt-12 text-sm text-gray-400">
+      <p>Story 원본: <span class="text-gray-500">letsur-platform-sot</span> (PR #18) | 시나리오: <span class="text-gray-500">Notion 26.04 Scenario</span></p>
+      <p class="mt-1">Pitch용 데모 — 2026.04</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>

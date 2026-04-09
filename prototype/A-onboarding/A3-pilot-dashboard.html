@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A3 파일럿 대시보드 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 탑 네비게이션 -->
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space">
+      <span>🏢</span> Acme Corp
+    </div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>박매니저</span>
+      <div class="topnav-avatar">박</div>
+    </div>
+  </nav>
+
+  <!-- 사이드바 -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">📊</span> Dashboard
+      </a>
+      <a class="sidebar-item active" href="#">
+        <span class="sidebar-item-icon">🧪</span> Pilot
+      </a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🤖</span> Assets
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">🔑</span> Keys
+      </a>
+      <a class="sidebar-item" href="#">
+        <span class="sidebar-item-icon">📈</span> Usage
+      </a>
+    </div>
+  </aside>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="main-content">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>A. 진입과 온보딩</span>
+      <span class="breadcrumb-sep"></span>
+      <span>A3 파일럿 대시보드</span>
+    </div>
+
+    <!-- 헤더 -->
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">A3</span>
+        <span class="badge badge-info">Fragment 075, 090</span>
+      </div>
+      <h1>파일럿 프로그램 대시보드</h1>
+      <p>"AI 도구를 도입하고 싶은데, 경영진을 설득할 근거가 없어요."</p>
+    </div>
+
+    <!-- 파일럿 상태 배너 -->
+    <div class="alert alert-info mb-6">
+      <span>🧪</span>
+      <span><strong>파일럿 진행 중</strong> · 2주차 / 4주 (시작: 2026.03.20) · 참여자 8명 / 12명 목표</span>
+    </div>
+
+    <!-- 핵심 지표 카드 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">활성 사용자</div>
+        <div class="text-3xl font-bold text-blue-600">8<span class="text-sm font-normal text-gray-400">/12명</span></div>
+        <div class="text-xs text-green-600 mt-1">↑ 2명 (이번 주)</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">총 API 호출</div>
+        <div class="text-3xl font-bold text-gray-900">2,847</div>
+        <div class="text-xs text-gray-400 mt-1">일 평균 203건</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">절감 시간 (추정)</div>
+        <div class="text-3xl font-bold text-green-600">42h</div>
+        <div class="text-xs text-gray-400 mt-1">인당 5.3시간/주</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">투자 대비 효과</div>
+        <div class="text-3xl font-bold text-blue-600">3.7x</div>
+        <div class="text-xs text-gray-400 mt-1">비용 $1,200 → 가치 $4,440</div>
+      </div>
+    </div>
+
+    <!-- Before / After 비교 -->
+    <div class="card mb-6">
+      <div class="card-title">Before / After 비교</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <!-- Before -->
+        <div class="border border-gray-200 rounded-lg p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-red-500 font-bold">Before</span>
+            <span class="text-sm text-gray-400">파일럿 전</span>
+          </div>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-gray-600">코드리뷰 평균 시간</span>
+              <span class="font-bold text-gray-900">45분</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-gray-600">버그 수정 사이클</span>
+              <span class="font-bold text-gray-900">2.1일</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-gray-600">주간 PR 머지</span>
+              <span class="font-bold text-gray-900">12건</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-gray-600">문서 작성 시간</span>
+              <span class="font-bold text-gray-900">4시간/주</span>
+            </div>
+          </div>
+        </div>
+        <!-- After -->
+        <div class="border-2 border-green-200 rounded-lg p-4 bg-green-50/30">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-green-600 font-bold">After</span>
+            <span class="text-sm text-gray-400">파일럿 2주차</span>
+          </div>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-gray-600">코드리뷰 평균 시간</span>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-green-600">18분</span>
+                <span class="text-xs text-green-600 bg-green-100 px-1.5 py-0.5 rounded">-60%</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-gray-600">버그 수정 사이클</span>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-green-600">0.8일</span>
+                <span class="text-xs text-green-600 bg-green-100 px-1.5 py-0.5 rounded">-62%</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-gray-600">주간 PR 머지</span>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-green-600">19건</span>
+                <span class="text-xs text-green-600 bg-green-100 px-1.5 py-0.5 rounded">+58%</span>
+              </div>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+              <span class="text-gray-600">문서 작성 시간</span>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-green-600">1.5시간/주</span>
+                <span class="text-xs text-green-600 bg-green-100 px-1.5 py-0.5 rounded">-63%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 주간 추이 -->
+    <div class="card mb-6">
+      <div class="card-title">주간 활성 사용자 추이</div>
+      <div class="flex items-end gap-4 h-32 px-4 pb-2 mt-4">
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-emerald-400 rounded-t" style="height: 50%"></div>
+          <span class="text-xs text-gray-400">W1</span>
+          <span class="text-xs font-medium">6명</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-emerald-500 rounded-t border-2 border-emerald-600" style="height: 67%"></div>
+          <span class="text-xs text-emerald-600 font-medium">W2</span>
+          <span class="text-xs font-bold text-emerald-600">8명</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-gray-200 border-2 border-dashed border-gray-300 rounded-t" style="height: 83%"></div>
+          <span class="text-xs text-gray-400">W3</span>
+          <span class="text-xs text-gray-400">목표 10</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-gray-200 border-2 border-dashed border-gray-300 rounded-t" style="height: 100%"></div>
+          <span class="text-xs text-gray-400">W4</span>
+          <span class="text-xs text-gray-400">목표 12</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 파일럿 체크리스트 -->
+    <div class="card mb-6">
+      <div class="card-title">파일럿 체크리스트</div>
+      <div class="space-y-2 mt-3">
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-gray-50">
+          <input type="checkbox" checked class="rounded text-blue-600">
+          <span class="text-sm line-through text-gray-400">참여자 모집 (8/12명)</span>
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-gray-50">
+          <input type="checkbox" checked class="rounded text-blue-600">
+          <span class="text-sm line-through text-gray-400">도구 설치 완료 (8명)</span>
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-gray-50">
+          <input type="checkbox" checked class="rounded text-blue-600">
+          <span class="text-sm line-through text-gray-400">첫 성공 레시피 1회 이상 실행</span>
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-gray-50">
+          <input type="checkbox" class="rounded">
+          <span class="text-sm">실제 업무에 AI 적용 (5명 이상)</span>
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-gray-50">
+          <input type="checkbox" class="rounded">
+          <span class="text-sm">중간 리뷰 미팅</span>
+        </label>
+        <label class="flex items-center gap-3 p-2 rounded hover:bg-gray-50">
+          <input type="checkbox" class="rounded">
+          <span class="text-sm">최종 ROI 보고서 생성</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 경영진 보고용 CTA -->
+    <div class="card bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+      <div class="flex items-center gap-4">
+        <span class="text-3xl">📋</span>
+        <div class="flex-1">
+          <div class="font-bold text-gray-900 mb-1">경영진 보고서 생성</div>
+          <p class="text-sm text-gray-600">파일럿 결과를 1페이지 요약 보고서로 자동 생성합니다. Before/After 비교 + ROI 포함.</p>
+        </div>
+        <button class="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-blue-700 transition whitespace-nowrap">
+          보고서 생성
+        </button>
+      </div>
+    </div>
+
+    <!-- 하단 네비 -->
+    <div class="page-nav">
+      <a href="A2-first-success.html">← A2 첫 성공 레시피</a>
+      <a href="../B-cost-plan/B1-personal-usage.html">B1 개인 사용량 →</a>
+    </div>
+
+  </main>
+
+</body>
+</html>

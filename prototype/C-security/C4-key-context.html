@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C4 키 맥락 추적 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 탑 네비게이션 -->
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space"><span>🏢</span> Acme Corp</div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>한인프라</span>
+      <div class="topnav-avatar">한</div>
+    </div>
+  </nav>
+
+  <!-- 사이드바 -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🤖</span> Assets</a>
+      <a class="sidebar-item active" href="#"><span class="sidebar-item-icon">🔑</span> Keys</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📈</span> Usage</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Settings</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔒</span> Security</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">⚙️</span> Settings</a>
+    </div>
+  </aside>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>C. 보안과 거버넌스</span>
+      <span class="breadcrumb-sep"></span>
+      <span>C4 키 맥락 추적</span>
+    </div>
+
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">C4</span>
+        <span class="badge badge-info">Fragment 089, 045</span>
+      </div>
+      <h1>API 키 맥락 추적</h1>
+      <p>"키를 지우면 뭐가 깨질지 몰라서 계속 쌓이고만 있어요."</p>
+    </div>
+
+    <!-- 만료 임박 알림 -->
+    <div class="alert alert-warning mb-6">
+      <span>⏰</span>
+      <span><strong>3개 키</strong>가 7일 이내 만료됩니다. 연결된 서비스를 확인하고 로테이션을 예약하세요.</span>
+    </div>
+
+    <!-- 요약 카드 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">전체 키</div>
+        <div class="text-2xl font-bold">24개</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">활성 사용</div>
+        <div class="text-2xl font-bold text-green-600">16개</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">만료 임박</div>
+        <div class="text-2xl font-bold text-amber-600">3개</div>
+      </div>
+      <div class="card text-center">
+        <div class="text-sm text-gray-500 mb-1">미사용 (30일+)</div>
+        <div class="text-2xl font-bold text-red-500">5개</div>
+      </div>
+    </div>
+
+    <!-- 만료 임박 섹션 -->
+    <div class="card mb-6">
+      <div class="card-title text-amber-700">만료 임박 키</div>
+      <div class="space-y-3 mt-3">
+        <div class="flex items-center justify-between p-3 bg-amber-50 border border-amber-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-amber-500">🔑</span>
+            <div>
+              <div class="font-medium text-sm">sk-acme-prod-…7f3a</div>
+              <div class="text-xs text-gray-500">프로젝트: 결제 서비스 · 사용자: 김시니어</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-amber-600 font-medium">D-3</span>
+            <button class="text-xs bg-amber-600 text-white px-3 py-1 rounded hover:bg-amber-700">Safe Rotate</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-amber-50 border border-amber-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-amber-500">🔑</span>
+            <div>
+              <div class="font-medium text-sm">sk-acme-stg-…2b1c</div>
+              <div class="text-xs text-gray-500">프로젝트: 추천 엔진 · 사용자: 정데이터</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-amber-600 font-medium">D-5</span>
+            <button class="text-xs bg-amber-600 text-white px-3 py-1 rounded hover:bg-amber-700">Safe Rotate</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-amber-50 border border-amber-200 rounded-lg">
+          <div class="flex items-center gap-3">
+            <span class="text-amber-500">🔑</span>
+            <div>
+              <div class="font-medium text-sm">sk-acme-dev-…9e4d</div>
+              <div class="text-xs text-gray-500">프로젝트: 챗봇 PoC · 사용자: 김주니어</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-amber-600 font-medium">D-7</span>
+            <button class="text-xs bg-amber-600 text-white px-3 py-1 rounded hover:bg-amber-700">Safe Rotate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 전체 키 테이블 -->
+    <div class="card mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="card-title mb-0">전체 키 목록</div>
+        <div class="flex items-center gap-2">
+          <select class="text-sm border border-gray-300 rounded px-2 py-1">
+            <option>모든 상태</option>
+            <option>활성</option>
+            <option>만료 임박</option>
+            <option>미사용</option>
+          </select>
+          <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">+ 키 생성</button>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>키 이름</th>
+            <th>프로젝트</th>
+            <th>사용자</th>
+            <th>최근 사용</th>
+            <th>만료일</th>
+            <th>상태</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-medium text-sm font-mono">sk-acme-prod-…7f3a</td>
+            <td class="text-sm">결제 서비스</td>
+            <td class="text-sm">김시니어</td>
+            <td class="text-sm text-gray-500">2시간 전</td>
+            <td class="text-sm text-amber-600 font-medium">4/6</td>
+            <td><span class="badge badge-warning">만료 임박</span></td>
+            <td><button class="text-xs text-blue-600 hover:underline">관리</button></td>
+          </tr>
+          <tr>
+            <td class="font-medium text-sm font-mono">sk-acme-prod-…a1b2</td>
+            <td class="text-sm">추천 엔진</td>
+            <td class="text-sm">정데이터</td>
+            <td class="text-sm text-gray-500">30분 전</td>
+            <td class="text-sm">5/15</td>
+            <td><span class="badge badge-success">활성</span></td>
+            <td><button class="text-xs text-blue-600 hover:underline">관리</button></td>
+          </tr>
+          <tr>
+            <td class="font-medium text-sm font-mono">sk-acme-dev-…c3d4</td>
+            <td class="text-sm">내부 도구</td>
+            <td class="text-sm">이풀스택</td>
+            <td class="text-sm text-gray-500">1일 전</td>
+            <td class="text-sm">6/30</td>
+            <td><span class="badge badge-success">활성</span></td>
+            <td><button class="text-xs text-blue-600 hover:underline">관리</button></td>
+          </tr>
+          <tr class="bg-red-50/50">
+            <td class="font-medium text-sm font-mono text-gray-400">sk-acme-test-…e5f6</td>
+            <td class="text-sm text-gray-400">테스트 프로젝트</td>
+            <td class="text-sm text-gray-400">퇴사자(김OO)</td>
+            <td class="text-sm text-red-500">45일 전</td>
+            <td class="text-sm">7/31</td>
+            <td><span class="badge badge-danger">미사용</span></td>
+            <td><button class="text-xs text-red-600 hover:underline">삭제</button></td>
+          </tr>
+          <tr class="bg-red-50/50">
+            <td class="font-medium text-sm font-mono text-gray-400">sk-acme-poc-…g7h8</td>
+            <td class="text-sm text-gray-400">PoC (종료)</td>
+            <td class="text-sm text-gray-400">박기획</td>
+            <td class="text-sm text-red-500">62일 전</td>
+            <td class="text-sm">8/15</td>
+            <td><span class="badge badge-danger">미사용</span></td>
+            <td><button class="text-xs text-red-600 hover:underline">삭제</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Safe Rotate 설명 -->
+    <div class="card bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+      <div class="flex items-center gap-4">
+        <span class="text-3xl">🔄</span>
+        <div class="flex-1">
+          <div class="font-bold text-gray-900 mb-1">Safe Rotate란?</div>
+          <p class="text-sm text-gray-600">
+            새 키를 먼저 발급하고, 기존 키 트래픽이 0이 된 것을 확인한 뒤 자동 폐기합니다.
+            서비스 중단 없이 안전하게 키를 교체할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <a href="C3-staged-governance.html">← C3 단계적 거버넌스</a>
+      <a href="C5-audit-compliance.html">C5 감사/컴플라이언스 →</a>
+    </div>
+  </main>
+
+</body>
+</html>

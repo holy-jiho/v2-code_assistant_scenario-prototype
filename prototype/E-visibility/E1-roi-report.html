@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E1 ROI 리포트 — Letsur Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/components.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Pretendard Variable', 'Pretendard', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <nav class="topnav">
+    <span class="topnav-logo">Letsur Platform</span>
+    <div class="topnav-space"><span>🏢</span> Acme Corp</div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-user">
+      <span>박매니저</span>
+      <div class="topnav-avatar">박</div>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Reports</div>
+      <a class="sidebar-item active" href="#"><span class="sidebar-item-icon">📈</span> ROI Report</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🏆</span> Leaderboard</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Gateway</div>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🤖</span> Assets</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">🔑</span> Keys</a>
+      <a class="sidebar-item" href="#"><span class="sidebar-item-icon">📈</span> Usage</a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="breadcrumb">
+      <a href="../index.html">시나리오</a>
+      <span class="breadcrumb-sep"></span>
+      <span>E. 가시성과 효과 측정</span>
+      <span class="breadcrumb-sep"></span>
+      <span>E1 ROI 리포트</span>
+    </div>
+
+    <div class="page-header">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="scenario-badge">E1</span>
+      </div>
+      <h1>AI ROI 리포트</h1>
+      <p>"경영진에게 AI 투자가 가치 있다는 것을 숫자로 보여줘야 해요."</p>
+    </div>
+
+    <!-- 기간 선택 -->
+    <div class="flex items-center gap-3 mb-6">
+      <select class="text-sm border border-gray-300 rounded-lg px-3 py-2">
+        <option>2026년 3월</option>
+        <option>2026년 2월</option>
+        <option>2026년 Q1</option>
+      </select>
+      <button class="text-sm bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Export PDF</button>
+    </div>
+
+    <!-- 핵심 ROI 지표 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <div class="card text-center bg-gradient-to-b from-blue-50 to-white border-blue-200">
+        <div class="text-sm text-gray-500 mb-1">총 투자액</div>
+        <div class="text-3xl font-bold text-gray-900">$1,847</div>
+        <div class="text-xs text-gray-400 mt-1">API + 구독 비용</div>
+      </div>
+      <div class="card text-center bg-gradient-to-b from-green-50 to-white border-green-200">
+        <div class="text-sm text-gray-500 mb-1">절감 가치 (추정)</div>
+        <div class="text-3xl font-bold text-green-600">$6,834</div>
+        <div class="text-xs text-gray-400 mt-1">시간 절감 × 인건비</div>
+      </div>
+      <div class="card text-center bg-gradient-to-b from-indigo-50 to-white border-indigo-200">
+        <div class="text-sm text-gray-500 mb-1">ROI 배수</div>
+        <div class="text-3xl font-bold text-indigo-600">3.7x</div>
+        <div class="text-xs text-gray-400 mt-1">$1 투자 → $3.70 가치</div>
+      </div>
+      <div class="card text-center bg-gradient-to-b from-amber-50 to-white border-amber-200">
+        <div class="text-sm text-gray-500 mb-1">절감 시간</div>
+        <div class="text-3xl font-bold text-amber-600">168h</div>
+        <div class="text-xs text-gray-400 mt-1">FTE 1.05명분</div>
+      </div>
+    </div>
+
+    <!-- 팀별 비교 차트 -->
+    <div class="card mb-6">
+      <div class="card-title">팀별 ROI 비교</div>
+      <div class="space-y-3 mt-4">
+        <div>
+          <div class="flex items-center justify-between text-sm mb-1">
+            <span class="text-gray-600">Backend 팀 (4명)</span>
+            <span class="font-bold text-green-600">4.2x</span>
+          </div>
+          <div class="flex gap-1 h-6">
+            <div class="bg-blue-500 rounded-l text-xs text-white flex items-center px-2" style="width: 30%">$820 투자</div>
+            <div class="bg-green-500 rounded-r text-xs text-white flex items-center px-2" style="width: 70%">$3,444 가치</div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between text-sm mb-1">
+            <span class="text-gray-600">Frontend 팀 (2명)</span>
+            <span class="font-bold text-green-600">3.5x</span>
+          </div>
+          <div class="flex gap-1 h-6">
+            <div class="bg-blue-500 rounded-l text-xs text-white flex items-center px-2" style="width: 25%">$540 투자</div>
+            <div class="bg-green-500 rounded-r text-xs text-white flex items-center px-2" style="width: 55%">$1,890 가치</div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between text-sm mb-1">
+            <span class="text-gray-600">Data 팀 (1명)</span>
+            <span class="font-bold text-green-600">3.1x</span>
+          </div>
+          <div class="flex gap-1 h-6">
+            <div class="bg-blue-500 rounded-l text-xs text-white flex items-center px-2" style="width: 18%">$275 투자</div>
+            <div class="bg-green-500 rounded-r text-xs text-white flex items-center px-2" style="width: 42%">$853 가치</div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between text-sm mb-1">
+            <span class="text-gray-600">PM/Design (1명)</span>
+            <span class="font-bold text-amber-600">2.4x</span>
+          </div>
+          <div class="flex gap-1 h-6">
+            <div class="bg-blue-500 rounded-l text-xs text-white flex items-center px-2" style="width: 15%">$212 투자</div>
+            <div class="bg-amber-400 rounded-r text-xs text-white flex items-center px-2" style="width: 30%">$647 가치</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 생산성 지표 -->
+    <div class="card mb-6">
+      <div class="card-title">생산성 지표 변화 (3월)</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+        <div class="text-center p-3 bg-green-50 rounded-lg">
+          <div class="text-2xl font-bold text-green-600">+58%</div>
+          <div class="text-xs text-gray-500 mt-1">PR 머지 수</div>
+        </div>
+        <div class="text-center p-3 bg-green-50 rounded-lg">
+          <div class="text-2xl font-bold text-green-600">-60%</div>
+          <div class="text-xs text-gray-500 mt-1">코드리뷰 시간</div>
+        </div>
+        <div class="text-center p-3 bg-green-50 rounded-lg">
+          <div class="text-2xl font-bold text-green-600">-62%</div>
+          <div class="text-xs text-gray-500 mt-1">버그 수정 사이클</div>
+        </div>
+        <div class="text-center p-3 bg-green-50 rounded-lg">
+          <div class="text-2xl font-bold text-green-600">-63%</div>
+          <div class="text-xs text-gray-500 mt-1">문서 작성 시간</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 월별 ROI 추이 -->
+    <div class="card mb-6">
+      <div class="card-title">월별 ROI 추이</div>
+      <div class="flex items-end gap-4 h-36 px-4 pb-2 mt-4">
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-blue-300 rounded-t" style="height: 30%"></div>
+          <span class="text-xs text-gray-400">1월</span>
+          <span class="text-xs font-medium">1.8x</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-blue-400 rounded-t" style="height: 55%"></div>
+          <span class="text-xs text-gray-400">2월</span>
+          <span class="text-xs font-medium">2.9x</span>
+        </div>
+        <div class="flex-1 flex flex-col items-center gap-1">
+          <div class="w-full bg-blue-600 rounded-t border-2 border-blue-700" style="height: 80%"></div>
+          <span class="text-xs text-blue-600 font-medium">3월</span>
+          <span class="text-xs font-bold text-blue-600">3.7x</span>
+        </div>
+      </div>
+      <div class="text-xs text-gray-400 text-center mt-2">ROI가 매월 개선되고 있습니다 (학습 효과)</div>
+    </div>
+
+    <!-- Export CTA -->
+    <div class="card bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+      <div class="flex items-center gap-4">
+        <span class="text-3xl">📄</span>
+        <div class="flex-1">
+          <div class="font-bold text-gray-900 mb-1">경영진 보고용 PDF 생성</div>
+          <p class="text-sm text-gray-600">ROI 요약, 팀별 비교, 생산성 지표를 포함한 1페이지 보고서를 자동 생성합니다.</p>
+        </div>
+        <button class="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-blue-700 transition whitespace-nowrap">
+          Export PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <a href="../D-org-rules/D3-tool-policy.html">← D3 도구 정책</a>
+      <a href="E2-leaderboard.html">E2 리더보드 →</a>
+    </div>
+  </main>
+
+</body>
+</html>
